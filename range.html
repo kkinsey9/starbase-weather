@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Starbase RSO Console · Airspace & Maritime Range Safety</title>
+<title>Starbase RSO Console · Airspace &amp; Maritime Range Safety</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#000;--panel:#090b0e;--cell:#0f1318;--line:#1e252e;--line2:#2a333f;--txt:#f2f6fa;--muted:#6e7b8b;--dim:#4a5568;--go:#00d26a;--watch:#f5a623;--caution:#ff3b30;--c-wind:#38bdf8;--c-launch:#5c9eff;--c-ship:#ff6b35;--mono:"SF Mono","Roboto Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:"Inter","Helvetica Neue",Arial,sans-serif}
@@ -153,7 +153,7 @@ tr.row-y td:first-child{box-shadow:inset 3px 0 0 var(--watch)}
   <div class="topbar-in">
     <div class="brand">
       <div class="t1">STARBASE RSO CONSOLE</div>
-      <div class="t2">AIRSPACE & MARITIME RANGE SAFETY · STARSHIP FLIGHT 16 · <a href="./index.html">◂ WEATHER CONSOLE</a></div>
+      <div class="t2">AIRSPACE &amp; MARITIME RANGE SAFETY · STARSHIP FLIGHT 16 · <a href="./index.html">◂ WEATHER CONSOLE</a></div>
     </div>
     <div class="cd"><div class="lbl" id="cdLbl">T− TO LAUNCH WINDOW OPEN</div><div class="val" id="cdVal">T− --:--:--</div></div>
     <div class="clocks">
@@ -218,7 +218,7 @@ tr.row-y td:first-child{box-shadow:inset 3px 0 0 var(--watch)}
       </table>
     </div>
     <div class="coords">
-      <div class="c"><h3>TFR VERTICES — FDC 6/4157 (MON 12/21) · SAME POLYGON FDC 6/4158 & 6/4613 (TUE 12/22)</h3>
+      <div class="c"><h3>TFR VERTICES — FDC 6/4157 (MON 12/21) · SAME POLYGON FDC 6/4158 &amp; 6/4613 (TUE 12/22)</h3>
         <ol id="tfrList"></ol></div>
       <div class="c"><h3>EFFECTIVE TIMES (FROM FAA TFR DETAIL)</h3>
         <div class="note" style="margin-top:0" id="tfrTimes"></div>
@@ -281,7 +281,7 @@ tr.row-y td:first-child{box-shadow:inset 3px 0 0 var(--watch)}
       <div class="c"><h3>LAUNCH — MON 12/21 · 12:30–5:00 PM CST</h3><div class="note" style="margin-top:0" id="seaSrcLaunch"></div></div>
       <div class="c"><h3>REENTRY / SHIP CATCH — TUE 12/22 · 12:00–4:30 PM CST</h3><div class="note" style="margin-top:0" id="seaSrcReentry"></div></div>
     </div>
-    <div class="foot">Zone outlines: published notice coordinates are used verbatim. Where a notice says “following the 12 nautical mile Territorial Sea Line”, “following the U.S./Mexico Maritime Boundary Line” or “following the coast/shoreline”, those segments are traced from Marine Regions (VLIZ) 12 NM & maritime boundary data and the GSHHG full-resolution shoreline, so they are close depictions, not survey lines. Display is for situational awareness only — not for navigation. Verify active USCG Broadcast Notice to Mariners on VHF-FM Ch. 16.</div>
+    <div class="foot">Zone outlines: published notice coordinates are used verbatim. Where a notice says “following the 12 nautical mile Territorial Sea Line”, “following the U.S./Mexico Maritime Boundary Line” or “following the coast/shoreline”, those segments are traced from Marine Regions (VLIZ) 12 NM &amp; maritime boundary data and the GSHHG full-resolution shoreline, so they are close depictions, not survey lines. Display is for situational awareness only — not for navigation. Verify active USCG Broadcast Notice to Mariners on VHF-FM Ch. 16.</div>
   </div>
 </section>
 </main>
@@ -332,7 +332,7 @@ function bufferPoly(ring,rNm){ // union of vertex circles + edge offsets -> conv
 function bearing(A,B){const la1=A[0]*Math.PI/180,la2=B[0]*Math.PI/180,dlo=(B[1]-A[1])*Math.PI/180;const y=Math.sin(dlo)*Math.cos(la2);const x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dlo);return (Math.atan2(y,x)*180/Math.PI+360)%360;}
 const LL=ring=>ring.map(p=>[p[1],p[0]]);
 function fmtNM(x){return (x==null||!isFinite(x))?'—':x.toFixed(1);}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'"',"'":'&#39;'}[c]));}
 
 /* ---------- zones ---------- */
 const TFR=[ZONES.tfr];
@@ -664,8 +664,8 @@ $('airAll').addEventListener('change',e=>{airShowAll=e.target.checked; renderAir
 function dms(v,isLat){const h=v<0?(isLat?'S':'W'):(isLat?'N':'E');v=Math.abs(v);let d=Math.floor(v);let m=(v-d)*60;let mi=Math.floor(m);let s=(m-mi)*60; if(s>=59.95){s=0;mi++;} if(mi>=60){mi=0;d++;} return pad(d)+'°'+pad(mi)+"'"+(Math.abs(s-Math.round(s))<0.05?pad(Math.round(s)):s.toFixed(1).padStart(4,'0'))+'"'+h;}
 $('tfrList').innerHTML=ZONES.tfr.map(p=>'<li>'+dms(p[1],true)+' &nbsp; '+dms(p[0],false)+'</li>').join('');
 $('tfrTimes').innerHTML='<b>FDC 6/4157</b> — Mon Dec 21, 2045–2255 UTC (2:45–4:55 PM CST)<br><b>FDC 6/4158</b> — Tue Dec 22, 1908–2229 UTC (1:08–4:29 PM CST)<br><b>FDC 6/4613</b> — Tue Dec 22, 2045–2255 UTC (2:45–4:55 PM CST)<br>Altitude: surface to unlimited. Houston ARTCC (ZHU).';
-$('seaSrcLaunch').innerHTML='<b>USCG LNM 60714</b> — Gulf Safety Zone, active Dec 21 12:30–5:00 PM local; backups Dec 22 & Jan 4–7. Bounded by 26-02-36N 097-09-08W, 26-03-00N 097-07-00W, 26-07-48N 096-56-02.2W, along the 12 NM Territorial Sea line to the US/Mexico Maritime Boundary Line, along it to 25-57-24.2N 097-08-49.0W, and along the coast back (33 CFR 165.847 Safety Zone A).<br><b>USCG LNM 60715</b> — South Bay Safety Zone, same times; 26-02-45.0N 097-11-06.3W to 26-02-45.0N 097-10-53.4W and along the South Bay shoreline.<br><b>CGD-H BNM 0148-26</b> — Starship Flight 16 High Risk Hazard Area + Hazard Area; hazard periods Dec 21 2100–2255 UTC (3:00–4:55 PM CST), backups Dec 22 and Jan 4–7. High-risk area should be avoided 3 hours before earliest launch.';
-$('seaSrcReentry').innerHTML='<b>USCG LNM 60718</b> — Reentry Operation Safety Zone, Gulf & South Bay, active Dec 22 12:00–4:30 PM local (backups Dec 23, Jan 5–8).<br><b>CGD-H BNM 0149-26</b> — Starship Flight 16 Reentry Hazard Area; primary Dec 22 1923–2229 UTC (1:23–4:29 PM CST). Primary landing site 25-59-49.1N 097-09-29.2W (Starbase tower).';
+$('seaSrcLaunch').innerHTML='<b>USCG LNM 60714</b> — Gulf Safety Zone, active Dec 21 12:30–5:00 PM local; backups Dec 22 &amp; Jan 4–7. Bounded by 26-02-36N 097-09-08W, 26-03-00N 097-07-00W, 26-07-48N 096-56-02.2W, along the 12 NM Territorial Sea line to the US/Mexico Maritime Boundary Line, along it to 25-57-24.2N 097-08-49.0W, and along the coast back (33 CFR 165.847 Safety Zone A).<br><b>USCG LNM 60715</b> — South Bay Safety Zone, same times; 26-02-45.0N 097-11-06.3W to 26-02-45.0N 097-10-53.4W and along the South Bay shoreline.<br><b>CGD-H BNM 0148-26</b> — Starship Flight 16 High Risk Hazard Area + Hazard Area; hazard periods Dec 21 2100–2255 UTC (3:00–4:55 PM CST), backups Dec 22 and Jan 4–7. High-risk area should be avoided 3 hours before earliest launch.';
+$('seaSrcReentry').innerHTML='<b>USCG LNM 60718</b> — Reentry Operation Safety Zone, Gulf &amp; South Bay, active Dec 22 12:00–4:30 PM local (backups Dec 23, Jan 5–8).<br><b>CGD-H BNM 0149-26</b> — Starship Flight 16 Reentry Hazard Area; primary Dec 22 1923–2229 UTC (1:23–4:29 PM CST). Primary landing site 25-59-49.1N 097-09-29.2W (Starbase tower).';
 
 /* ---------- start ---------- */
 initAirMap();
