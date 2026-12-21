@@ -1,16 +1,30 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T21:27:20Z",
+  "updatedAt": "2026-12-21T21:40:53Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "ASCENT BURN COMPLETE · SUBORBITAL TRAJECTORY",
+  "statusText": "GO FOR ORBIT · ORBITAL INSERTION BURN UPCOMING",
   "latestPost": {
     "handle": "@elonmusk",
-    "text": "Starship launch livestream https://t.co/TO1mtzTDnU",
-    "url": "https://x.com/elonmusk/status/2135124498743464277",
-    "postedAt": "2026-12-21T21:25:23Z"
+    "text": "Fourth catch today https://t.co/PmgtlqIhGy",
+    "url": "https://x.com/elonmusk/status/2135127761740050755",
+    "postedAt": "2026-12-21T21:38:21Z"
   },
   "recentPosts": [
+    {
+      "handle": "@elonmusk",
+      "text": "Fourth catch today https://t.co/PmgtlqIhGy",
+      "url": "https://x.com/elonmusk/status/2135127761740050755",
+      "postedAt": "2026-12-21T21:38:21Z",
+      "milestoneIds": []
+    },
+    {
+      "handle": "@SpaceX",
+      "text": "Go for orbit! Starship will soon perform a short burn with a single Raptor engine to enter an ~275 km orbit of Earth https://t.co/tL2WAJfGHa",
+      "url": "https://x.com/SpaceX/status/2135127636913377552",
+      "postedAt": "2026-12-21T21:37:52Z",
+      "milestoneIds": []
+    },
     {
       "handle": "@elonmusk",
       "text": "Starship launch livestream https://t.co/TO1mtzTDnU",
@@ -76,20 +90,6 @@
       "text": "T-60 seconds and holding. Teams are using this time for final checks. All systems continue to look good for today’s flight test",
       "url": "https://x.com/SpaceX/status/2135120670585754087",
       "postedAt": "2026-12-21T21:10:11Z",
-      "milestoneIds": []
-    },
-    {
-      "handle": "@elonmusk",
-      "text": "Starship T-0 in 2 minutes",
-      "url": "https://x.com/elonmusk/status/2135120199313657889",
-      "postedAt": "2026-12-21T21:08:18Z",
-      "milestoneIds": []
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Today’s flight will deploy 24 @Starlink V3 satellites, furthering our goal of Starlink becoming 51% of the internet https://t.co/AW4xlzPkqA",
-      "url": "https://x.com/SpaceX/status/2135119342614245502",
-      "postedAt": "2026-12-21T21:04:54Z",
       "milestoneIds": []
     }
   ],
