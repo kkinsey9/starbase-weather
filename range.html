@@ -146,15 +146,19 @@ tr.row-y td:first-child{box-shadow:inset 3px 0 0 var(--watch)}
   .tabs,.seg{width:100%}
   .toolbar{gap:8px}
 }
-.seagrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
-.seacol{display:flex;flex-direction:column;min-width:0}
-.colhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;letter-spacing:.12em;color:#c9d3de;margin-bottom:6px;min-height:34px}
-.colhd .tag{border:1px solid var(--line2);padding:2px 6px;font-size:10px;color:var(--muted)}
-.colhd .tag.live{border-color:var(--go);color:var(--go)}
-.seacol .mapwrap{flex:1;display:flex}
-.seacol .map,.seacol .embed,.seacol iframe{height:600px;width:100%;border:0;display:block}
-.seacol .maplegend{margin-top:8px}
+/* R-02 single locked live AIS map with pixel-locked USCG overlay */
+.vfwrap{position:relative;width:100%;height:680px;border:1px solid var(--line2);background:#0b1a2a;overflow:hidden}
+.vfwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none!important}
+.vfwrap svg.ovl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:auto;touch-action:pan-y;-webkit-user-select:none;user-select:none;z-index:2}
+.vfwrap svg.ovl.off{visibility:hidden}
+.vfwrap .locktag{position:absolute;right:8px;bottom:6px;z-index:3;pointer-events:none;font-size:10px;letter-spacing:.1em;color:#0b1a2a;background:rgba(255,255,255,.82);border:1px solid #9fb3c8;padding:2px 6px}
+.opctl{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;color:#c9d3de;background:var(--cell);border:1px solid var(--line2);padding:5px 10px;min-height:34px}
+.opctl input[type=range]{width:150px;accent-color:#ff3b30;cursor:pointer}
+.opctl .opv{min-width:38px;text-align:right;color:var(--txt);font-variant-numeric:tabular-nums}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;color:#c9d3de;background:var(--cell);border:1px solid var(--line2);padding:5px 10px;min-height:34px;cursor:pointer}
+.chk input{accent-color:#5c9eff;width:16px;height:16px}
 .qr-state.i{color:var(--watch)}
+@media (max-width:680px){.vfwrap{height:500px}.opctl{width:100%}.opctl input[type=range]{flex:1;width:auto;min-width:0}.chk{flex:1;justify-content:center}}
 @media (max-width:680px){.seagrid{grid-template-columns:1fr}.seacol .map,.seacol .embed,.seacol iframe{height:420px}}
 </style>
 </head>
@@ -240,54 +244,40 @@ tr.row-y td:first-child{box-shadow:inset 3px 0 0 var(--watch)}
 </section>
 
 <section class="panel" id="boats">
-  <div class="ph"><span class="pid">R-02</span><h2>MARITIME / VESSELS (BOATS) · EXCLUSION OVERLAY + LIVE AIS</h2><span class="sub">USCG SAFETY ZONES + STARSHIP FLIGHT 16 HAZARD AREAS · LIVE VESSELFINDER AIS</span></div>
+  <div class="ph"><span class="pid">R-02</span><h2>MARITIME / VESSELS (BOATS) · LIVE AIS + USCG EXCLUSION OVERLAY</h2><span class="sub">LIVE VESSELFINDER AIS · USCG SAFETY ZONES + STARSHIP FLIGHT 16 HAZARD AREAS DRAWN ON TOP</span></div>
   <div class="pb">
     <div class="toolbar">
       <div class="seg" id="seaPhase">
         <button class="on" data-phase="launch" type="button">LAUNCH · MON 12/21</button>
         <button data-phase="reentry" type="button">SHIP REENTRY / CATCH · TUE 12/22</button>
       </div>
-      <div class="seg blue" id="seaScope">
-        <button class="on" data-scope="local" type="button">LOCAL</button>
-        <button data-scope="gulf" type="button">GULF CORRIDOR</button>
+      <div class="seg blue" id="seaZoom">
+        <button class="on" data-zoom="10" type="button">ZOOM 10 · LOCAL</button>
+        <button data-zoom="8" type="button">ZOOM 8 · GULF</button>
       </div>
+      <label class="opctl" for="ovOpacity">OVERLAY OPACITY <input type="range" id="ovOpacity" min="0" max="100" step="5" value="35"><span class="opv" id="ovOpacityVal">35%</span></label>
+      <label class="chk" for="ovShow"><input type="checkbox" id="ovShow" checked> SHOW OVERLAY</label>
       <div class="spacer"></div>
-      <span class="note" style="margin:0">Left: Coast Guard exclusion zones · Right: live vessels — compare the two side by side</span>
+      <span class="note" style="margin:0">🔒 Map locked: no scrolling, zooming or panning</span>
     </div>
-    <div class="seagrid">
-      <div class="seacol">
-        <div class="colhd"><span>USCG EXCLUSION ZONE OVERLAY MAP</span><span class="tag">FLIGHT 16 ZONES</span></div>
-        <div class="mapwrap" id="seaOverlay"><div id="seaMap" class="map"></div></div>
-        <div class="maplegend" id="seaLegend"></div>
-      </div>
-      <div class="seacol">
-        <div class="colhd"><span>LIVE VESSELS IN AREA (VESSELFINDER)</span><span class="tag live">LIVE AIS</span></div>
-        <div class="mapwrap" id="seaLive">
-<!-- VesselFinder official embed -->
-<script type="text/javascript">
-width="100%";
-height="600";
-latitude="25.9968";
-longitude="-97.1580";
-zoom="10";
-names=true;
-</script>
-<script type="text/javascript" src="https://www.vesselfinder.com/aismap.js"></script>
-        </div>
-        <div class="note">Live AIS vessel positions from VesselFinder, centered on Starbase OLP-2 (25.9968°N, 97.1580°W), zoom 10. VesselFinder draws its own base map without the Coast Guard zones, so compare vessel positions against the exclusion overlay on the left (LOCAL view). Tap a vessel icon for its name, type, speed and course. If the map stays blank, <a href="https://www.vesselfinder.com/?lat=25.9968&lon=-97.1580&zoom=10" target="_blank" rel="noopener">open VesselFinder ↗</a>.</div>
-      </div>
+    <div class="vfwrap" id="vfWrap">
+      <iframe id="vfFrame" title="VesselFinder live AIS (locked)" tabindex="-1" scrolling="no" referrerpolicy="no-referrer-when-downgrade" src="https://www.vesselfinder.com/aismap?zoom=10&amp;lat=25.9968&amp;lon=-97.1000&amp;width=100%25&amp;height=680&amp;names=true&amp;track=false&amp;fleet=false&amp;fleet_name=false&amp;fleet_hide_old_positions=false&amp;clicktoact=false&amp;store_pos=false&amp;ra=0"></iframe>
+      <svg class="ovl" id="seaSvg" xmlns="http://www.w3.org/2000/svg" aria-label="USCG exclusion zones overlaid on live AIS"></svg>
+      <div class="locktag" id="vfLockTag">LOCKED · ZOOM 10 · CENTER 25.9968°N 97.1000°W</div>
     </div>
+    <div class="maplegend" id="seaLegend"></div>
+    <div class="note" id="seaNote">Live AIS vessels from VesselFinder, with the Flight 16 Coast Guard exclusion zones drawn directly on top as a transparent overlay. The map is locked at the selected zoom (10 local or 8 Gulf), centered on 25.9968°N, 97.1000°W (just east of Starbase OLP-2) so Port Isabel, the Brownsville Ship Channel, Boca Chica and the Gulf Safety Zone stay in view and the overlay stays aligned; it cannot be scrolled, zoomed or panned. Use <b>OVERLAY OPACITY</b> to fade the zone fill so boats underneath stand out (boundary lines stay crisp), or untick <b>SHOW OVERLAY</b> to see the plain live map. <b>ZOOM 8 · GULF</b> shows the wider Gulf hazard corridor. This page does not count vessels automatically — check boat positions against the zone lines visually. If the live map stays blank, <a href="https://www.vesselfinder.com/?lat=25.9968&amp;lon=-97.10&amp;zoom=10" target="_blank" rel="noopener">open VesselFinder ↗</a>.</div>
     <div class="links">
       <a href="https://www.marinetraffic.com/en/ais/home/centerx:-97.158/centery:25.997/zoom:10" target="_blank" rel="noopener">MarineTraffic @ Starbase ↗</a>
-      <a href="https://www.vesselfinder.com/?lat=26.00&lon=-97.10&zoom=10" target="_blank" rel="noopener">VesselFinder @ Starbase ↗</a>
+      <a href="https://www.vesselfinder.com/?lat=25.9968&amp;lon=-97.10&amp;zoom=10" target="_blank" rel="noopener">VesselFinder @ Starbase ↗</a>
       <a href="https://www.navcen.uscg.gov/msi" target="_blank" rel="noopener">USCG NAVCEN MSI ↗</a>
-      <a href="https://www.navcen.uscg.gov/local-notices-to-mariners?district=8&subdistrict=g" target="_blank" rel="noopener">USCG LNM District 8 ↗</a>
+      <a href="https://www.navcen.uscg.gov/local-notices-to-mariners?district=8&amp;subdistrict=g" target="_blank" rel="noopener">USCG LNM District 8 ↗</a>
     </div>
     <div class="coords">
       <div class="c"><h3>LAUNCH — MON 12/21 · 12:30–5:00 PM CST</h3><div class="note" style="margin-top:0" id="seaSrcLaunch"></div></div>
       <div class="c"><h3>REENTRY / SHIP CATCH — TUE 12/22 · 12:00–4:30 PM CST</h3><div class="note" style="margin-top:0" id="seaSrcReentry"></div></div>
     </div>
-    <div class="foot">Zone outlines: published notice coordinates are used verbatim. Where a notice says “following the 12 nautical mile Territorial Sea Line”, “following the U.S./Mexico Maritime Boundary Line” or “following the coast/shoreline”, those segments are traced from Marine Regions (VLIZ) 12 NM &amp; maritime boundary data and the GSHHG full-resolution shoreline, so they are close depictions, not survey lines. Display is for situational awareness only — not for navigation. Verify active USCG Broadcast Notice to Mariners on VHF-FM Ch. 16.</div>
+    <div class="foot">Zone outlines: published notice coordinates are used verbatim. Where a notice says “following the 12 nautical mile Territorial Sea Line”, “following the U.S./Mexico Maritime Boundary Line” or “following the coast/shoreline”, those segments are traced from Marine Regions (VLIZ) 12 NM &amp; maritime boundary data and the GSHHG full-resolution shoreline, so they are close depictions, not survey lines. Overlay projected with Web Mercator (EPSG:3857) to match the VesselFinder map. Display is for situational awareness only — not for navigation. Verify active USCG Broadcast Notice to Mariners on VHF-FM Ch. 16.</div>
   </div>
 </section>
 </main>
@@ -502,54 +492,104 @@ async function tryLiveAir(){
   return false;
 }
 
-/* ---------- SEA MAP ---------- */
-let seaMap=null, seaLayer=null, seaVLayer=null;
-let seaPhase='launch', seaScope='local';
-function initSeaMap(){
-  if(!hasLeaflet){$('seaMap').innerHTML='<div style="padding:20px;color:#f5a623">Map library failed to load (offline?).</div>';return;}
-  seaMap=L.map('seaMap',{zoomControl:true,scrollWheelZoom:false}).setView([25.95,-96.95],isPhone()?8:9);
-  baseLayers(seaMap);
-  seaLayer=L.layerGroup().addTo(seaMap);
-  seaVLayer=L.layerGroup().addTo(seaMap);
-  drawSeaZones();
-}
+/* ---------- R-02: locked VesselFinder live AIS + pixel-locked USCG SVG overlay ---------- */
+let seaPhase='launch', seaZoom=10, ovOpacity=35, ovShow=true;
+const VF_CENTER=[25.9968,-97.1000];
+const VF_HDR=20; // VesselFinder embed header bar height (px); map canvas sits below it
+const MERC_R=6378137;
+function mercX(lon){return MERC_R*lon*Math.PI/180;}
+function mercY(lat){const l=Math.max(-85.05,Math.min(85.05,lat));return MERC_R*Math.log(Math.tan(Math.PI/4+l*Math.PI/360));}
 function seaPolys(){return seaPhase==='launch'?LAUNCH_SEA:REENTRY_SEA;}
-function drawSeaZones(){
-  if(!seaMap) return;
-  seaLayer.clearLayers();
-  const polys=seaPolys();
-  drawBuffer(seaLayer, seaPhase==='launch'?ZONES.bufLaunch:ZONES.bufReentry);
-  if(seaPhase==='launch'){
-    L.polygon(LL(ZONES.hazard),{color:'#ff8a3d',weight:1.5,dashArray:'6,6',fillColor:'#ff8a3d',fillOpacity:0.07,interactive:true}).addTo(seaLayer).bindTooltip('USCG HAZARD AREA · BNM 0148-26',{sticky:true,className:'lbl amb'});
-    L.polygon(LL(ZONES.highRisk),{color:'#ff3b30',weight:2,dashArray:'8,5',fillColor:'#ff3b30',fillOpacity:0.16}).addTo(seaLayer).bindTooltip('HIGH RISK HAZARD AREA · BNM 0148-26',{sticky:true,className:'lbl red'});
-    L.polygon(LL(ZONES.launchA),{color:'#ff3b30',weight:2.2,fillColor:'#ff3b30',fillOpacity:0.32}).addTo(seaLayer).bindTooltip('USCG SAFETY ZONE · GULF · LNM 60714',{sticky:true,className:'lbl red'});
-    L.polygon(LL(ZONES.southBayB),{color:'#ff6b35',weight:2,fillColor:'#ff6b35',fillOpacity:0.4}).addTo(seaLayer).bindTooltip('SOUTH BAY SAFETY ZONE · LNM 60715',{sticky:true,className:'lbl org'});
-    label(seaLayer,[26.045,-97.03],'SAFETY ZONE','red','right');
-    label(seaLayer,[25.45,-95.9],'HIGH RISK HAZARD AREA','red','top');
-    if(seaScope==='gulf') label(seaLayer,[24.6,-93.6],'HAZARD AREA →','amb','top');
-  } else {
-    L.polygon(LL(ZONES.reentryHazard),{color:'#c084fc',weight:1.8,dashArray:'6,6',fillColor:'#c084fc',fillOpacity:0.12}).addTo(seaLayer).bindTooltip('REENTRY HAZARD AREA · BNM 0149-26',{sticky:true,className:'lbl'});
-    ZONES.reentrySZ_parts.forEach(p=>L.polygon(LL(p),{color:'#ff3b30',weight:2.2,fillColor:'#ff3b30',fillOpacity:0.28}).addTo(seaLayer).bindTooltip('REENTRY SAFETY ZONE · LNM 60718',{sticky:true,className:'lbl red'}));
-    label(seaLayer,[26.45,-97.05],'REENTRY SAFETY ZONE','red','right');
-  }
-  refMarkers(seaLayer,isPhone()||seaScope==='gulf');
-  corridor(seaLayer, seaScope==='gulf'? 420 : 45);
-  if(ZONES.mbl&&ZONES.mbl.length) L.polyline(LL(ZONES.mbl),{color:'#94a3b8',weight:1,dashArray:'3,4',interactive:false}).addTo(seaLayer);
-  fitSea();
-  setTimeout(()=>{ if(seaMap){seaMap.invalidateSize(); fitSea();} },400);
-  renderSeaLegend();
-  renderSea();
+function vfUrl(){
+  return 'https://www.vesselfinder.com/aismap?zoom='+seaZoom+'&lat='+VF_CENTER[0].toFixed(4)+'&lon='+VF_CENTER[1].toFixed(4)+'&width=100%25&height=680&names=true&track=false&fleet=false&fleet_name=false&fleet_hide_old_positions=false&clicktoact=false&store_pos=false&ra=0';
 }
-function fitSea(){
-  if(!seaMap) return;
-  if(seaScope==='gulf'){
-    seaMap.fitBounds(seaPhase==='launch'? [[20.3,-97.6],[26.8,-81.5]] : [[25.6,-97.7],[26.95,-96.1]],{padding:[12,12]});
-  } else {
-    seaMap.fitBounds(seaPhase==='launch'? [[25.72,-97.62],[26.32,-96.55]] : [[25.80,-97.55],[26.80,-96.55]],{padding:[12,12]});
+function svgEl(tag,attrs){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;}
+function drawSeaOverlay(){
+  const svg=$('seaSvg'), wrap=$('vfWrap');
+  if(!svg||!wrap) return;
+  const W=wrap.clientWidth, H=wrap.clientHeight;
+  if(!W||!H) return;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const res=2*Math.PI*MERC_R/(256*Math.pow(2,seaZoom));
+  const cx=W/2, cy=VF_HDR+(H-VF_HDR)/2;
+  const cxm=mercX(VF_CENTER[1]), cym=mercY(VF_CENTER[0]);
+  const P=(lon,lat)=>[cx+(mercX(lon)-cxm)/res, cy-(mercY(lat)-cym)/res];
+  const pathD=ring=>ring.map((p,i)=>(i?'L':'M')+P(p[0],p[1]).map(v=>v.toFixed(2)).join(',')).join('')+'Z';
+  const fo=ovOpacity/100;
+  const so=ovOpacity<=0?0:Math.min(1,0.55+0.45*fo*1.6);
+  const defs=svgEl('defs',{});
+  const cp=svgEl('clipPath',{id:'vfMapClip'});
+  cp.appendChild(svgEl('rect',{x:0,y:VF_HDR,width:W,height:Math.max(0,H-VF_HDR)}));
+  defs.appendChild(cp); svg.appendChild(defs);
+  const g=svgEl('g',{'clip-path':'url(#vfMapClip)'});
+  svg.appendChild(g);
+  function poly(ring,fill,fmul,stroke,sw,dash){
+    const a={d:pathD(ring),fill:fill,'fill-opacity':(fo*fmul).toFixed(3),stroke:stroke,'stroke-width':sw,'stroke-opacity':so.toFixed(3),'stroke-linejoin':'round'};
+    if(dash)a['stroke-dasharray']=dash;
+    g.appendChild(svgEl('path',a));
   }
+  function line(pts,stroke,sw,dash,op){
+    const a={d:pts.map((p,i)=>(i?'L':'M')+P(p[1],p[0]).map(v=>v.toFixed(2)).join(',')).join(''),fill:'none',stroke:stroke,'stroke-width':sw,'stroke-opacity':(so*(op==null?1:op)).toFixed(3)};
+    if(dash)a['stroke-dasharray']=dash;
+    g.appendChild(svgEl('path',a));
+  }
+  function text(lat,lon,str,color,anchor,dx,dy){
+    const p=P(lon,lat);
+    const t=svgEl('text',{x:(p[0]+(dx||0)).toFixed(1),y:(p[1]+(dy||0)).toFixed(1),fill:color,'font-size':isPhone()?9:11,'font-family':'inherit','font-weight':'700','text-anchor':anchor||'start','paint-order':'stroke','stroke':'rgba(255,255,255,.85)','stroke-width':2.5,'stroke-opacity':so.toFixed(3),'fill-opacity':so.toFixed(3),'letter-spacing':'.06em'});
+    t.textContent=str; g.appendChild(t);
+  }
+  const bufs=seaPhase==='launch'?ZONES.bufLaunch:ZONES.bufReentry;
+  (bufs||[]).forEach(r=>poly(r,'#f5a623',0.12,'#d98a00',1.5,'6,6'));
+  if(seaPhase==='launch'){
+    poly(ZONES.hazard,'#ff8a3d',0.16,'#e06a12',1.6,'6,6');
+    poly(ZONES.highRisk,'#ff3b30',0.40,'#e0140a',2.2,'8,5');
+    poly(ZONES.launchA,'#ff3b30',0.90,'#d60f06',2.4);
+    poly(ZONES.southBayB,'#ff6b35',1.0,'#e04a10',2.2);
+    if(seaZoom>=10){ text(26.045,-97.03,'SAFETY ZONE','#b00d05','start',4,4); }
+    else { text(26.045,-97.03,'SAFETY ZONE','#b00d05','start',6,-4); }
+  } else {
+    poly(ZONES.reentryHazard,'#a855f7',0.30,'#8b3fd6',1.9,'6,6');
+    ZONES.reentrySZ_parts.forEach(p=>poly(p,'#ff3b30',0.80,'#d60f06',2.4));
+    text(26.20,-97.10,'REENTRY SAFETY ZONE','#b00d05','end',-6,0);
+  }
+  // 5 nm pad ring + ESE ascent corridor
+  const ringPts=circleNm(OLP[0],OLP[1],5,120); ringPts.push(ringPts[0]);
+  line(ringPts,'#1d5fd1',1.3,'2,4');
+  const clen=seaZoom>=10?45:160;
+  [97,100].forEach(b=>{const e=dest(OLP[0],OLP[1],b,clen);line([OLP,e],'#1d5fd1',1.5);});
+  {const a=dest(OLP[0],OLP[1],97,clen), b=dest(OLP[0],OLP[1],100,clen); line([a,b],'#1d5fd1',1.1,null,0.7);}
+  if(ZONES.mbl&&ZONES.mbl.length&&seaZoom>=10) line(LL(ZONES.mbl),'#475569',1,'3,4');
+  // reference markers
+  function dot(ll,r,fill,stroke){const p=P(ll[1],ll[0]);g.appendChild(svgEl('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r,fill:fill,stroke:stroke,'stroke-width':2,'fill-opacity':Math.max(so,0).toFixed(3),'stroke-opacity':so.toFixed(3)}));}
+  if(seaZoom>=10){
+    dot(PIL,3.5,'#0d1626','#1d5fd1'); text(PIL[0],PIL[1],'PORT ISABEL','#0b3d91','end',-6,4);
+    dot(KBRO,3.5,'#0d1626','#1d5fd1'); text(KBRO[0],KBRO[1],'KBRO','#0b3d91','end',-6,4);
+  }
+  dot(OLP,5.5,'#ff3b30','#ffffff'); text(OLP[0],OLP[1],'OLP-2','#111827','end',-9,4);
+  svg.classList.toggle('off',!ovShow);
+  $('vfLockTag').textContent='LOCKED · ZOOM '+seaZoom+' · CENTER '+VF_CENTER[0].toFixed(4)+'°N '+Math.abs(VF_CENTER[1]).toFixed(4)+'°W';
+  renderSeaLegend();
+}
+function lockVfOverlay(){
+  const svg=$('seaSvg'); if(!svg) return;
+  // Swallow gestures over the map so nothing reaches the VesselFinder frame; vertical swipes still scroll the page on phones.
+  ['wheel','mousewheel','DOMMouseScroll','dblclick','mousedown','pointerdown','gesturestart','gesturechange'].forEach(ev=>svg.addEventListener(ev,e=>{e.preventDefault();},{passive:false}));
+  svg.addEventListener('touchmove',e=>{ if(e.touches&&e.touches.length>1) e.preventDefault(); },{passive:false});
+  svg.addEventListener('contextmenu',e=>e.preventDefault());
+}
+function initSeaOverlay(){
+  const f=$('vfFrame');
+  if(f && f.getAttribute('src')!==vfUrl()) f.src=vfUrl();
+  lockVfOverlay();
+  drawSeaOverlay();
+  if(window.ResizeObserver){ new ResizeObserver(()=>drawSeaOverlay()).observe($('vfWrap')); }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>drawSeaOverlay());
+  setTimeout(drawSeaOverlay,800);
 }
 function renderSeaLegend(){
-  const common='<span><i class="sw buf"></i>5 nm buffer around exclusion</span><span><i class="sw ring"></i>5 nm pad ring</span><span><i class="sw cor"></i>ESE ascent corridor 097°–100°T</span><span><i class="dot g"></i>Vessel clear</span><span><i class="dot y"></i>In buffer / hazard area</span><span><i class="dot r"></i>In exclusion</span>';
+  const common='<span><i class="sw buf"></i>5 nm buffer around exclusion</span><span><i class="sw ring"></i>5 nm pad ring</span><span><i class="sw cor"></i>ESE ascent corridor 097°–100°T</span><span><i class="dot r"></i>OLP-2 pad</span>';
   $('seaLegend').innerHTML = seaPhase==='launch'
     ? '<span><i class="sw"></i>USCG Safety Zone, Gulf (LNM 60714)</span><span><i class="sw sb"></i>South Bay Safety Zone (LNM 60715)</span><span><i class="sw hr"></i>High Risk Hazard Area (BNM 0148-26)</span><span><i class="sw haz"></i>Hazard Area (BNM 0148-26)</span>'+common
     : '<span><i class="sw"></i>Reentry Safety Zone (LNM 60718)</span><span><i class="sw re"></i>Reentry Hazard Area (BNM 0149-26)</span>'+common;
@@ -559,8 +599,8 @@ function renderSeaLegend(){
 function renderSea(){
   const dot=$('qrSeaDot'), stEl=$('qrSeaState');
   const phaseTxt=seaPhase==='launch'?'LAUNCH zones (Safety Zones LNM 60714/60715 + High Risk Hazard Area BNM 0148-26)':'REENTRY zones (Safety Zone LNM 60718 + Reentry Hazard Area BNM 0149-26)';
-  dot.className='dot y'; stEl.className='qr-state i'; stEl.textContent='LIVE EMBEDDED AIS MAP · VISUAL CHECK';
-  $('qrSeaDetail').innerHTML='Live vessels stream in the <b>R-02 LIVE VESSELS IN AREA</b> map below, shown beside the active USCG Flight 16 Safety &amp; Hazard Zones · '+phaseTxt+'<br><span style="color:var(--muted)">Visual check: compare boat positions on the live AIS map against the exclusion overlay. This page does not count vessels automatically.</span>';
+  dot.className='dot y'; stEl.className='qr-state i'; stEl.textContent='LIVE AIS + USCG OVERLAY · VISUAL CHECK';
+  $('qrSeaDetail').innerHTML='Live vessels from VesselFinder on the locked <b>R-02</b> map below, with the active USCG Flight 16 Safety &amp; Hazard Zones drawn directly on top · '+phaseTxt+'<br><span style="color:var(--muted)">Visual check: look for boats inside or near the overlaid zone lines (opacity slider fades the fill). This page does not count vessels automatically.</span>';
 }
 
 /* ---------- tabs / toggles ---------- */
@@ -572,13 +612,15 @@ function bindTabs(id,noteId){
     const live=b.dataset.view.endsWith('Live');
     $(noteId).style.display=live?'block':'none';
     if(live){ const f=$('adbxFrame'); if(f.src==='about:blank'||!f.getAttribute('src')||f.src.endsWith('about:blank')) f.src=f.dataset.src; }
-    setTimeout(()=>{ if(airMap) airMap.invalidateSize(); if(seaMap) seaMap.invalidateSize(); },60);
+    setTimeout(()=>{ if(airMap) airMap.invalidateSize(); drawSeaOverlay(); },60);
   }));
 }
 bindTabs('airTabs','airLiveNote');
 $('airPhase').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ $('airPhase').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); airPhase=b.dataset.phase; drawAirZones(); renderAir(); }));
-$('seaPhase').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ $('seaPhase').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); seaPhase=b.dataset.phase; drawSeaZones(); }));
-$('seaScope').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ $('seaScope').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); seaScope=b.dataset.scope; drawSeaZones(); }));
+$('seaPhase').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ $('seaPhase').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); seaPhase=b.dataset.phase; drawSeaOverlay(); renderSea(); }));
+$('seaZoom').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ $('seaZoom').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); const z=parseInt(b.dataset.zoom,10); if(z===seaZoom) return; seaZoom=z; $('vfFrame').src=vfUrl(); drawSeaOverlay(); }));
+$('ovOpacity').addEventListener('input',e=>{ ovOpacity=parseInt(e.target.value,10)||0; $('ovOpacityVal').textContent=ovOpacity+'%'; drawSeaOverlay(); });
+$('ovShow').addEventListener('change',e=>{ ovShow=e.target.checked; drawSeaOverlay(); });
 function bindSort(tblId,sortObj,render){ $(tblId).querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k; if(sortObj.k===k) sortObj.dir=-sortObj.dir; else {sortObj.k=k; sortObj.dir=1;} render();})); }
 bindSort('airTbl',airSort,renderAir);
 
@@ -592,13 +634,13 @@ $('seaSrcReentry').innerHTML='<b>USCG LNM 60718</b> — Reentry Operation Safety
 
 /* ---------- start ---------- */
 initAirMap();
-initSeaMap();
-setTimeout(()=>{ if(airMap){airMap.invalidateSize();} if(seaMap){seaMap.invalidateSize(); fitSea();} },600);
+initSeaOverlay();
+setTimeout(()=>{ if(airMap){airMap.invalidateSize();} drawSeaOverlay(); },600);
 airFeed={mode:'snapshot',text:'ADS-B snapshot '+SNAP.time+' 12/21 via adsb.lol'};
 renderAir();
 renderSea();
 tryLiveAir().then(ok=>{ if(ok) setInterval(tryLiveAir,20000); });
-window.addEventListener('resize',()=>{ if(airMap) airMap.invalidateSize(); if(seaMap) seaMap.invalidateSize(); });
+window.addEventListener('resize',()=>{ if(airMap) airMap.invalidateSize(); drawSeaOverlay(); });
 })();
 </script>
 </body>
