@@ -1,16 +1,44 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T20:41:59Z",
+  "updatedAt": "2026-12-21T21:11:06Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "PROPELLANT LOAD UNDERWAY · TARGETING 3:10 PM CST",
+  "statusText": "HOLDING AT T-60 SECONDS · FINAL CHECKS",
   "latestPost": {
     "handle": "@SpaceX",
-    "text": "Propellant load is underway for today’s launch",
-    "url": "https://x.com/SpaceX/status/2135112233546108970",
-    "postedAt": "2026-12-21T20:36:39Z"
+    "text": "T-60 seconds and holding. Teams are using this time for final checks. All systems continue to look good for today’s flight test",
+    "url": "https://x.com/SpaceX/status/2135120670585754087",
+    "postedAt": "2026-12-21T21:10:11Z"
   },
   "recentPosts": [
+    {
+      "handle": "@SpaceX",
+      "text": "T-60 seconds and holding. Teams are using this time for final checks. All systems continue to look good for today’s flight test",
+      "url": "https://x.com/SpaceX/status/2135120670585754087",
+      "postedAt": "2026-12-21T21:10:11Z",
+      "milestoneIds": []
+    },
+    {
+      "handle": "@elonmusk",
+      "text": "Starship T-0 in 2 minutes",
+      "url": "https://x.com/elonmusk/status/2135120199313657889",
+      "postedAt": "2026-12-21T21:08:18Z",
+      "milestoneIds": []
+    },
+    {
+      "handle": "@SpaceX",
+      "text": "Today’s flight will deploy 24 @Starlink V3 satellites, furthering our goal of Starlink becoming 51% of the internet https://t.co/AW4xlzPkqA",
+      "url": "https://x.com/SpaceX/status/2135119342614245502",
+      "postedAt": "2026-12-21T21:04:54Z",
+      "milestoneIds": []
+    },
+    {
+      "handle": "@SpaceX",
+      "text": "The mission profile for Starship Flight 16 https://t.co/5rgTraIINP",
+      "url": "https://x.com/SpaceX/status/2135119189954449479",
+      "postedAt": "2026-12-21T21:04:18Z",
+      "milestoneIds": []
+    },
     {
       "handle": "@SpaceX",
       "text": "Propellant load is underway for today’s launch",
