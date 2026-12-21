@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starbase Flight Director Checklist · Starship Flight 16</title>
+<style>
+:root{--bg:#000;--panel:#090b0e;--cell:#0f1318;--line:#1e252e;--line2:#2a333f;--txt:#f2f6fa;--muted:#6e7b8b;--dim:#4a5568;--go:#00d26a;--watch:#f5a623;--caution:#ff3b30;--c-wind:#38bdf8;--c-launch:#5c9eff;--c-ship:#ff6b35;--mono:"SF Mono","Roboto Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:var(--mono);-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+a{color:var(--c-wind);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font-family:var(--mono)}
+.topbar{position:sticky;top:0;z-index:1200;background:rgba(0,0,0,.96);border-bottom:1px solid var(--line2);backdrop-filter:blur(6px)}
+.topbar-in{max-width:1560px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+.brand .t1{font-size:15px;letter-spacing:.14em;font-weight:700;white-space:nowrap}
+.brand .t2{font-size:10px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+.brand .t2 a{color:var(--c-wind)}
+.brand .t2 .sep{color:var(--dim);margin:0 6px}
+.cd{display:flex;flex-direction:column;align-items:flex-start;margin-left:auto}
+.cd .lbl{font-size:10px;letter-spacing:.14em;color:var(--muted)}
+.cd .val{font-size:30px;font-weight:700;letter-spacing:.04em;color:var(--txt);line-height:1.05;font-variant-numeric:tabular-nums}
+.cd .val.tplus{color:var(--c-ship)}
+.clocks{display:flex;gap:14px}
+.clocks div{display:flex;flex-direction:column}
+.clocks .lbl{font-size:10px;letter-spacing:.14em;color:var(--muted)}
+.clocks .v{font-size:15px;font-variant-numeric:tabular-nums}
+.btn{background:var(--cell);color:var(--txt);border:1px solid var(--line2);padding:8px 12px;font-size:12px;letter-spacing:.1em;cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{border-color:var(--c-launch);color:#cfe0ff}
+.btn.danger{border-color:#5a2320;color:#ff9b95}
+.tgt{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.tgt input{background:var(--cell);color:var(--txt);border:1px solid var(--line2);padding:6px 8px;font-size:12px;min-height:34px;color-scheme:dark}
+.jump{display:none}
+main{max-width:1560px;margin:0 auto;padding:14px 16px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);margin-bottom:16px;scroll-margin-top:120px}
+.ph{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ph .pid{font-size:11px;color:var(--muted);letter-spacing:.14em;border:1px solid var(--line2);padding:2px 6px}
+.ph h2{margin:0;font-size:14px;letter-spacing:.14em;font-weight:700}
+.ph .sub{font-size:11px;color:var(--muted);margin-left:auto;letter-spacing:.06em}
+.pb{padding:14px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--dim);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.04)}
+.dot.g{background:var(--go);box-shadow:0 0 10px rgba(0,210,106,.55)}
+.dot.y{background:var(--watch);box-shadow:0 0 10px rgba(245,166,35,.55)}
+.dot.r{background:var(--caution);box-shadow:0 0 10px rgba(255,59,48,.6)}
+.dot.b{background:var(--c-launch);box-shadow:0 0 10px rgba(92,158,255,.55)}
+.prog-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.prog-top .big{font-size:22px;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.prog-top .nxt{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.prog-top .nxt b{color:var(--c-launch);font-weight:700}
+.progbar{height:10px;background:var(--cell);border:1px solid var(--line2);position:relative;overflow:hidden}
+.progbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00a856,var(--go));transition:width .3s}
+.pills{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.pill{display:flex;align-items:center;gap:10px;background:var(--cell);border:1px solid var(--line);padding:10px 12px;color:var(--txt);min-height:52px;cursor:pointer;text-align:left}
+.pill:hover{border-color:var(--line2)}
+.pill .pn{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pill .pn b{font-size:12px;letter-spacing:.08em;font-weight:700}
+.pill .pn span{font-size:10px;color:var(--muted);letter-spacing:.06em}
+.pill .pc{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend-inline{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted);letter-spacing:.06em}
+.legend-inline span{display:inline-flex;align-items:center;gap:6px}
+.legend-inline .dot{width:10px;height:10px}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:var(--cell);border:1px solid var(--line2);color:var(--muted);padding:7px 11px;font-size:11px;letter-spacing:.1em;cursor:pointer;min-height:34px}
+.tab.on{color:var(--txt);border-color:var(--c-launch);background:#0d1626}
+.toolbar .spacer{flex:1}
+.colhead{display:grid;grid-template-columns:56px 176px minmax(0,1fr) 250px 150px;gap:12px;padding:6px 14px;font-size:10px;letter-spacing:.12em;color:var(--dim);border-bottom:1px solid var(--line)}
+.ms{display:grid;grid-template-columns:56px 176px minmax(0,1fr) 250px 150px;gap:12px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);position:relative}
+.ms:last-child{border-bottom:0}
+.ms.done{background:rgba(0,210,106,.035)}
+.ms.hold{background:rgba(245,166,35,.06)}
+.ms.flag{background:rgba(255,59,48,.07)}
+.ms.next{background:#0b1424;box-shadow:inset 3px 0 0 var(--c-launch)}
+.ms.next.hold{background:rgba(245,166,35,.10)}
+.ms.overdue .mtt{color:var(--watch)}
+.chkbtn{width:48px;height:48px;border:2px solid var(--line2);background:var(--cell);color:var(--go);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.chkbtn:hover{border-color:var(--go)}
+.chkbtn.on{background:rgba(0,210,106,.14);border-color:var(--go)}
+.mtime{display:flex;flex-direction:column;gap:2px}
+.mtt{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+.mtt.plus{color:#ffb08a}
+.mcst{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mcst .day{display:block;color:var(--c-ship);font-size:10px;letter-spacing:.08em}
+.mname{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mname .nm{font-size:14px;font-weight:700;letter-spacing:.03em;font-family:var(--sans)}
+.ms.done .mname .nm{color:#b9c6d3}
+.mname .nt{font-size:11.5px;color:var(--muted);line-height:1.45;font-family:var(--sans)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:1px}
+.badge{font-size:9.5px;letter-spacing:.12em;border:1px solid var(--line2);padding:1px 5px;color:var(--muted)}
+.badge.next{color:var(--c-launch);border-color:var(--c-launch)}
+.badge.late{color:var(--watch);border-color:var(--watch)}
+.badge.hold{color:var(--watch);border-color:var(--watch)}
+.badge.flag{color:var(--caution);border-color:var(--caution)}
+.badge.manual{color:#c9d3de}
+.mact{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mact b{color:var(--go);font-weight:700;letter-spacing:.06em}
+.mact .d{color:var(--go)}
+.mact .day{color:var(--c-ship);font-size:10px;letter-spacing:.08em}
+.mbtns{display:flex;gap:6px;justify-content:flex-end}
+.fbtn{background:var(--cell);border:1px solid var(--line2);color:var(--muted);font-size:10.5px;letter-spacing:.1em;padding:6px 9px;min-height:36px;cursor:pointer;min-width:84px}
+.fbtn:hover{border-color:var(--muted)}
+.fbtn.hold{color:var(--watch);border-color:var(--watch);background:rgba(245,166,35,.10)}
+.fbtn.flag{color:var(--caution);border-color:var(--caution);background:rgba(255,59,48,.10)}
+.empty{padding:18px 14px;color:var(--muted);font-size:12px;letter-spacing:.08em}
+.ph .pcount{font-size:11px;color:var(--muted);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.src{margin-top:10px;font-size:11px;color:var(--muted);line-height:1.6}
+.src b{color:#c9d3de}
+.note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0d1626;border:1px solid var(--c-launch);color:var(--txt);padding:10px 16px;font-size:12px;letter-spacing:.08em;z-index:2000;display:none;max-width:92vw}
+.logbox{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:2100;display:none;align-items:center;justify-content:center;padding:16px}
+.logbox.on{display:flex}
+.logbox .in{background:var(--panel);border:1px solid var(--line2);width:min(760px,100%);padding:14px;display:flex;flex-direction:column;gap:10px}
+.logbox textarea{width:100%;height:50vh;background:#000;color:var(--txt);border:1px solid var(--line2);font-size:12px;padding:8px}
+@media (max-width:900px){
+  .pills{grid-template-columns:1fr 1fr}
+}
+@media (max-width:780px){
+  .topbar{position:static}
+  .brand .t1{white-space:normal}
+  .brand .t2{white-space:normal}
+  .topbar-in{padding:8px 10px;gap:8px 12px}
+  .brand .t1{font-size:12px;letter-spacing:.1em}
+  .brand .t2{font-size:9.5px}
+  .cd{margin-left:0}
+  .cd .val{font-size:26px}
+  .clocks{gap:10px;margin-left:auto}
+  .clocks .v{font-size:13px}
+  .tgt{width:100%;font-size:10px}
+  .tgt input{flex:1;min-width:0;font-size:16px;min-height:44px}
+  .tgt .btn{min-height:44px}
+  .jump{display:flex;position:sticky;top:0;z-index:1100;background:#000;border-bottom:1px solid var(--line2);gap:6px;padding:6px 10px}
+  .jump a{flex:1;text-align:center;border:1px solid var(--line2);background:var(--cell);color:var(--txt);padding:11px 2px;font-size:12px;letter-spacing:.1em;min-height:44px}
+  main{padding:10px 8px 30px}
+  .panel{scroll-margin-top:60px}
+  .pb{padding:10px}
+  .ph{padding:9px 10px}
+  .ph .sub{margin-left:0;width:100%}
+  .pills{grid-template-columns:1fr;gap:6px}
+  .pill{min-height:48px}
+  .colhead{display:none}
+  .ms{grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"chk time btns" "chk name name" "chk act act";gap:6px 10px;padding:10px 8px}
+  .ms .chkbtn{grid-area:chk;width:48px;height:48px;align-self:start}
+  .ms .mtime{grid-area:time;flex-direction:row;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .ms .mbtns{grid-area:btns}
+  .ms .mname{grid-area:name}
+  .ms .mact{grid-area:act}
+  .ms .mact:empty{display:none}
+  .fbtn{min-height:44px;min-width:78px}
+  .tab,.btn{min-height:44px}
+  .toolbar .spacer{display:none}
+  .tabs{width:100%}
+  .tab{flex:1;padding:7px 6px}
+  .actbar{width:100%;display:flex;gap:6px}
+  .actbar .btn{flex:1;padding:8px 6px}
+  .logbox textarea{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="t1">STARBASE FLIGHT DIRECTOR CHECKLIST</div>
+      <div class="t2">STARSHIP FLIGHT 16 · GO FOR PROP LOAD → SHIP CATCH<span class="sep">·</span><a href="./index.html">◂ WEATHER CONSOLE</a><span class="sep">·</span><a href="./range.html">RANGE SAFETY</a></div>
+    </div>
+    <div class="cd"><div class="lbl" id="cdLbl">T− TO LIFTOFF</div><div class="val" id="cdVal">T− --:--:--</div></div>
+    <div class="clocks">
+      <div><span class="lbl">CST</span><span class="v" id="clkCST">--:--:--</span></div>
+      <div><span class="lbl">UTC</span><span class="v" id="clkUTC">--:--:--</span></div>
+    </div>
+    <label class="tgt">T-0 (CST) <input type="datetime-local" id="t0Input" step="1"> <button class="btn" id="t0Reset" type="button" title="Restore default T-0 3:01 PM CST">DEFAULT</button></label>
+  </div>
+</header>
+<nav class="jump"><a href="#p01">P-01</a><a href="#p02">P-02</a><a href="#p03">P-03</a><a href="#p04">P-04</a><a href="#p05">P-05</a></nav>
+<main>
+<section class="panel" id="qr">
+  <div class="ph"><span class="pid">QR</span><h2>QUICK-READ MISSION PROGRESS</h2><span class="sub" id="qrSub">STARSHIP FLIGHT 16 · MON 12/21/2026 · WINDOW 3:01–4:16 PM CST</span></div>
+  <div class="pb">
+    <div class="prog-top"><span class="big" id="progTxt">0 / 0 MILESTONES COMPLETE</span><span class="nxt" id="nextTxt"></span></div>
+    <div class="progbar"><i id="progBar"></i></div>
+    <div class="pills" id="pills"></div>
+    <div class="legend-inline"><span><i class="dot g"></i>COMPLETE</span><span><i class="dot b"></i>IN PROGRESS (CURRENT PHASE)</span><span><i class="dot y"></i>HOLD MARKED</span><span><i class="dot r"></i>FLAG / ANOMALY MARKED</span><span><i class="dot"></i>NOT STARTED</span></div>
+    <div class="src"><b>Timeline source:</b> SpaceX, <a href="https://www.spacex.com/launches/starship-flight-16" target="_blank" rel="noopener">Starship Flight 16 mission page</a> (Countdown & Flight Timeline, “All Times Approximate”). Scheduled times are SpaceX’s approximate published times. “Tower Safing” is a closeout step added for this checklist and has no published time. SpaceX’s page lists the window opening at 3:00 p.m. CT; T-0 defaults to 3:01 PM CST and can be edited above.</div>
+  </div>
+</section>
+
+<section class="panel" id="controls">
+  <div class="pb">
+    <div class="toolbar">
+      <div class="tabs" id="filterTabs">
+        <button class="tab on" data-f="all" type="button">ALL</button>
+        <button class="tab" data-f="remaining" type="button">REMAINING</button>
+        <button class="tab" data-f="completed" type="button">COMPLETED</button>
+        <button class="tab" data-f="flagged" type="button">FLAGGED</button>
+      </div>
+      <span class="spacer"></span>
+      <div class="actbar">
+        <button class="btn primary" id="jumpBtn" type="button">↧ JUMP TO CURRENT</button>
+        <button class="btn" id="copyBtn" type="button">COPY MISSION LOG</button>
+        <button class="btn danger" id="resetBtn" type="button">RESET ALL</button>
+      </div>
+    </div>
+    <div class="note">Tap the box to mark a milestone <b style="color:var(--go)">DONE ✓</b> (records the CST time and T-time). Tap <b>HOLD/FLAG</b> to cycle: clear → <b style="color:var(--watch)">HOLD</b> (amber) → <b style="color:var(--caution)">FLAG</b> (red) → clear. Progress auto-saves on this device.</div>
+  </div>
+</section>
+
+<div id="phases"></div>
+
+<footer class="src" style="padding:0 4px">Checklist times are approximate per SpaceX. This is a viewing aid, not an official SpaceX or range document.</footer>
+</main>
+<div class="toast" id="toast"></div>
+<div class="logbox" id="logbox"><div class="in"><div style="font-size:12px;letter-spacing:.1em">MISSION LOG · select all and copy</div><textarea id="logText" readonly></textarea><button class="btn" id="logClose" type="button">CLOSE</button></div></div>
+
+<script>
+(function(){
+"use strict";
+var KEY = "starbase-f16-checklist-v1";
+var DEFAULT_T0 = "2026-12-21T15:01:00"; // CST (UTC-6)
+var CST_OFF = -6 * 3600 * 1000;
+
+// t = seconds relative to T-0 (null = no published time, manual closeout)
+var PHASES = [
+ {id:"p01", pid:"P-01", name:"PROP LOAD & PRE-LAUNCH", items:[
+  {id:"m01", t:-3000, n:"Flight Director Poll: Go for Prop Load", c:"SpaceX Flight Director conducts poll and verifies GO for propellant load."},
+  {id:"m02", t:-2165, n:"Ship LOX Load Underway", c:"Liquid oxygen loading begins on the Ship (upper stage)."},
+  {id:"m03", t:-2153, n:"Booster LOX Load Underway", c:"Liquid oxygen loading begins on Super Heavy."},
+  {id:"m04", t:-2094, n:"Ship Fuel (Liquid Methane) Load Underway", c:"Liquid methane loading begins on the Ship."},
+  {id:"m05", t:-2035, n:"Booster Fuel Load Underway", c:"Liquid methane loading begins on Super Heavy."},
+  {id:"m06", t:-1300, n:"Raptor Engine Chill Begins (Booster & Ship)", c:"Engines are chilled ahead of startup; watch for venting at the pad."},
+  {id:"m07", t:-170,  n:"Booster Propellant Load Complete", c:"Super Heavy tanks full."},
+  {id:"m08", t:-130,  n:"Ship Propellant Load Complete", c:"Ship tanks full; vehicle fully loaded."}
+ ]},
+ {id:"p02", pid:"P-02", name:"TERMINAL COUNT & LIFTOFF", items:[
+  {id:"m09", t:-30, n:"Flight Director Verifies GO for Launch", c:"Final GO poll before terminal count."},
+  {id:"m10", t:-17, n:"Flame Diverter Activation", c:"Deluge / flame diverter starts under the launch mount."},
+  {id:"m11", t:-3,  n:"Booster Engine Startup Command", c:"Super Heavy Raptor ignition sequence begins."},
+  {id:"m12", t:0,   n:"Liftoff", c:"T-0 — “Excitement guaranteed.”"}
+ ]},
+ {id:"p03", pid:"P-03", name:"ASCENT, HOT-STAGING & BOOSTER CATCH", items:[
+  {id:"m13", t:58,  n:"Max Q", c:"Peak aerodynamic stress on the vehicle."},
+  {id:"m14", t:138, n:"Super Heavy MECO", c:"Most engines cut off on the booster."},
+  {id:"m15", t:140, n:"Hot-Staging (Ship Raptor Ignition & Stage Separation)", c:"Ship lights its engines while still attached, then separates."},
+  {id:"m16", t:145, n:"Super Heavy Boostback Burn Start", c:"Booster flips and burns back toward Starbase."},
+  {id:"m17", t:182, n:"Super Heavy Boostback Burn Shutdown", c:"Boostback complete; booster coasts back to the tower."},
+  {id:"m18", t:364, n:"Super Heavy Landing Burn Start", c:"Booster slows for tower approach."},
+  {id:"m19", t:389, n:"Super Heavy Landing Burn Shutdown & Catch", c:"Booster caught by the tower chopsticks."}
+ ]},
+ {id:"p04", pid:"P-04", name:"ORBIT, PAYLOAD DEPLOY & RETURN CHECKS", items:[
+  {id:"m20", t:488,   n:"Starship Engine Cutoff (SECO)", c:"Ship main engines shut down after ascent."},
+  {id:"m21", t:1556,  n:"Starship Orbital Insertion Burn Start", c:"Ship burn to reach orbit."},
+  {id:"m22", t:1576,  n:"Starship Orbital Insertion Burn Shutdown", c:"Insertion burn complete."},
+  {id:"m23", t:2087,  n:"Payload Deploy Start", c:"Deployment of 24 Starlink V3 satellites begins."},
+  {id:"m24", t:4510,  n:"Payload Deploy Complete", c:"All Starlink V3 satellites deployed."},
+  {id:"m25", t:5256,  n:"Early Hawaii Return Check", c:"First go/no-go check for Ship return to launch site."},
+  {id:"m26", t:25373, n:"Mid Chile Return Check", c:"Mid-mission return readiness check."},
+  {id:"m27", t:74312, n:"Final Hawaii Return Check", c:"Final go/no-go for Ship return and catch."}
+ ]},
+ {id:"p05", pid:"P-05", name:"DEORBIT, REENTRY & SHIP CATCH", items:[
+  {id:"m28", t:77727, n:"Deorbit Burn Start", c:"Ship fires engines to begin return."},
+  {id:"m29", t:77737, n:"Deorbit Burn Shutdown", c:"Deorbit burn complete."},
+  {id:"m30", t:79801, n:"Starship Entry", c:"Ship enters the atmosphere."},
+  {id:"m31", t:80947, n:"Starship Is Transonic", c:"Ship passes through the transonic regime."},
+  {id:"m32", t:80987, n:"Starship Is Subsonic", c:"Ship is subsonic and descending in belly-flop attitude."},
+  {id:"m33", t:81111, n:"Landing Burn Start", c:"Ship relights for the landing burn."},
+  {id:"m34", t:81112, n:"Landing Flip", c:"Ship flips from belly-flop to vertical."},
+  {id:"m35", t:81121, n:"Landing Burn 3 to 2 Engines", c:"Engine count steps down."},
+  {id:"m36", t:81128, n:"Landing Burn 2 to 1 Engine", c:"Final engine for tower approach."},
+  {id:"m37", t:81129, n:"Starship Landing Burn Shutdown & Catch", c:"Ship caught by the tower chopsticks."},
+  {id:"m38", t:null,  n:"Ship Catch Confirmed & Tower Safing", c:"Manual closeout: catch confirmed and tower safed (no published time)."}
+ ]}];
+
+var ALL = [];
+PHASES.forEach(function(p){ p.items.forEach(function(m){ m.phase = p; ALL.push(m); }); });
+
+var state = { t0: DEFAULT_T0, items: {} };
+function load(){
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var s = JSON.parse(raw); if (s && typeof s === "object") { if (typeof s.t0 === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/.test(s.t0)) state.t0 = s.t0; if (s.items && typeof s.items === "object") state.items = s.items; } }
+  } catch(e) {}
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} }
+function st(id){ if (!state.items[id]) state.items[id] = { done:false, at:null, mark:"" }; var s = state.items[id]; if (s.mark !== "hold" && s.mark !== "flag") s.mark = ""; return s; }
+
+function pad(n, w){ n = String(Math.abs(n)); while (n.length < (w||2)) n = "0" + n; return n; }
+// Parse "YYYY-MM-DDTHH:MM[:SS]" as CST wall time -> epoch ms
+function cstToEpoch(str){
+  var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(str || "");
+  if (!m) return NaN;
+  return Date.UTC(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +(m[6]||0)) - CST_OFF;
+}
+function t0Epoch(){ var e = cstToEpoch(state.t0); return isNaN(e) ? cstToEpoch(DEFAULT_T0) : e; }
+var DAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+function cstParts(ms){ var d = new Date(ms + CST_OFF); return { y:d.getUTCFullYear(), mo:d.getUTCMonth()+1, da:d.getUTCDate(), h:d.getUTCHours(), mi:d.getUTCMinutes(), s:d.getUTCSeconds(), wd:d.getUTCDay() }; }
+function fmtCSTClock(ms, secs){ var p = cstParts(ms); var h12 = p.h % 12; if (h12 === 0) h12 = 12; return h12 + ":" + pad(p.mi) + (secs === false ? "" : ":" + pad(p.s)) + " " + (p.h < 12 ? "AM" : "PM"); }
+function fmtCSTInput(ms){ var p = cstParts(ms); return p.y + "-" + pad(p.mo) + "-" + pad(p.da) + "T" + pad(p.h) + ":" + pad(p.mi) + ":" + pad(p.s); }
+function fmtUTC(ms){ var d = new Date(ms); return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()) + ":" + pad(d.getUTCSeconds()); }
+function fmtDur(sec){ sec = Math.floor(Math.abs(sec)); var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60; return pad(h) + ":" + pad(m) + ":" + pad(s); }
+function fmtT(t){ if (t === null) return "MANUAL"; return (t < 0 ? "T−" : "T+") + fmtDur(t); }
+function dayTag(ms, refMs){ var a = cstParts(ms), b = cstParts(refMs); if (a.da === b.da && a.mo === b.mo) return ""; return DAYS[a.wd] + " " + pad(a.mo) + "/" + pad(a.da); }
+
+var filter = "all";
+var els = {};
+function $(id){ return document.getElementById(id); }
+
+function buildDOM(){
+  var host = $("phases");
+  host.innerHTML = "";
+  PHASES.forEach(function(p){
+    var sec = document.createElement("section");
+    sec.className = "panel"; sec.id = p.id;
+    var ph = document.createElement("div"); ph.className = "ph";
+    ph.innerHTML = '<span class="dot" id="dot-' + p.id + '"></span><span class="pid">' + p.pid + '</span><h2>' + p.name + '</h2><span class="pcount" id="cnt-' + p.id + '"></span>';
+    sec.appendChild(ph);
+    var ch = document.createElement("div"); ch.className = "colhead";
+    ch.innerHTML = '<span>DONE</span><span>T-TIME · CST</span><span>MILESTONE</span><span>ACTUAL</span><span style="text-align:right">HOLD/FLAG</span>';
+    sec.appendChild(ch);
+    p.items.forEach(function(m){
+      var r = document.createElement("div"); r.className = "ms"; r.id = "row-" + m.id; r.dataset.id = m.id;
+      r.innerHTML =
+        '<button class="chkbtn" type="button" data-act="done" data-id="' + m.id + '" aria-label="Toggle done: ' + m.n + '"></button>' +
+        '<div class="mtime"><span class="mtt" id="tt-' + m.id + '"></span><span class="mcst" id="cst-' + m.id + '"></span></div>' +
+        '<div class="mname"><span class="nm">' + m.n + '</span><span class="nt">' + m.c + '</span><span class="badges" id="bd-' + m.id + '"></span></div>' +
+        '<div class="mact" id="act-' + m.id + '"></div>' +
+        '<div class="mbtns"><button class="fbtn" type="button" data-act="mark" data-id="' + m.id + '" id="fb-' + m.id + '">HOLD/FLAG</button></div>';
+      sec.appendChild(r);
+    });
+    var emp = document.createElement("div"); emp.className = "empty"; emp.id = "empty-" + p.id; emp.style.display = "none"; emp.textContent = "NO MILESTONES MATCH THIS FILTER";
+    sec.appendChild(emp);
+    host.appendChild(sec);
+  });
+  var pills = $("pills"); pills.innerHTML = "";
+  PHASES.forEach(function(p){
+    var b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.dataset.go = p.id;
+    b.innerHTML = '<span class="dot" id="pdot-' + p.id + '"></span><span class="pn"><b>' + p.pid + '</b><span>' + p.name + '</span></span><span class="pc" id="pc-' + p.id + '"></span>';
+    pills.appendChild(b);
+  });
+}
+
+function schedMs(m){ return m.t === null ? null : t0Epoch() + m.t * 1000; }
+
+function nextActive(now){
+  var t0 = t0Epoch();
+  for (var i = 0; i < ALL.length; i++) {
+    var m = ALL[i]; if (st(m.id).done) continue;
+    if (m.t === null) return m;
+    if (t0 + m.t * 1000 >= now - 0) return m;
+  }
+  for (var j = 0; j < ALL.length; j++) { if (!st(ALL[j].id).done) return ALL[j]; }
+  return null;
+}
+// "current" = the latest timed milestone whose scheduled time has passed and is not done, else next upcoming
+function currentTarget(now){
+  var t0 = t0Epoch(); var passed = null;
+  for (var i = 0; i < ALL.length; i++) { var m = ALL[i]; if (m.t !== null && t0 + m.t*1000 <= now && !st(m.id).done) passed = m; }
+  if (passed) return passed;
+  return nextActive(now);
+}
+
+function render(){
+  var now = Date.now(), t0 = t0Epoch();
+  var nx = nextActive(now);
+  var done = 0, shownTotal = 0;
+  ALL.forEach(function(m){
+    var s = st(m.id), row = $("row-" + m.id);
+    if (s.done) done++;
+    var sm = schedMs(m);
+    $("tt-" + m.id).textContent = fmtT(m.t);
+    $("tt-" + m.id).className = "mtt" + (m.t !== null && m.t >= 0 ? " plus" : "");
+    var cstEl = $("cst-" + m.id);
+    if (sm === null) { cstEl.textContent = "AFTER CATCH"; }
+    else { var dt = dayTag(sm, t0); cstEl.innerHTML = fmtCSTClock(sm) + " CST" + (dt ? ' <span class="day">' + dt + '</span>' : ""); }
+    row.classList.toggle("done", !!s.done);
+    row.classList.toggle("hold", s.mark === "hold");
+    row.classList.toggle("flag", s.mark === "flag");
+    var isNext = nx && nx.id === m.id;
+    row.classList.toggle("next", !!isNext);
+    var overdue = !s.done && sm !== null && sm < now && !isNext;
+    row.classList.toggle("overdue", overdue && sm < now - 60000);
+    var cb = row.querySelector(".chkbtn");
+    cb.classList.toggle("on", !!s.done); cb.textContent = s.done ? "✓" : ""; cb.setAttribute("aria-pressed", s.done ? "true" : "false");
+    var fb = $("fb-" + m.id);
+    fb.className = "fbtn" + (s.mark ? " " + s.mark : "");
+    fb.textContent = s.mark === "hold" ? "HOLD" : (s.mark === "flag" ? "FLAG" : "HOLD/FLAG");
+    var bd = [];
+    if (isNext) bd.push('<span class="badge next">▸ NEXT / CURRENT</span>');
+    if (!s.done && sm !== null && sm < now - 60000) bd.push('<span class="badge late">PAST SCHEDULE · NOT CHECKED</span>');
+    if (s.mark === "hold") bd.push('<span class="badge hold">HOLD</span>');
+    if (s.mark === "flag") bd.push('<span class="badge flag">FLAG / ANOMALY</span>');
+    if (m.t === null) bd.push('<span class="badge manual">MANUAL · NO PUBLISHED TIME</span>');
+    $("bd-" + m.id).innerHTML = bd.join("");
+    var act = $("act-" + m.id);
+    if (s.done && s.at) {
+      var rel = (s.at - t0) / 1000;
+      var dtag = dayTag(s.at, t0);
+      act.innerHTML = '<b>DONE ✓</b><span class="d">' + fmtCSTClock(s.at) + ' CST' + (dtag ? ' <span class="day">' + dtag + '</span>' : '') + '</span><span>' + (rel < 0 ? "T−" : "T+") + fmtDur(rel) + '</span>';
+    } else if (s.done) { act.innerHTML = '<b>DONE ✓</b>'; }
+    else { act.innerHTML = ""; }
+    var show = filter === "all" || (filter === "remaining" && !s.done) || (filter === "completed" && s.done) || (filter === "flagged" && !!s.mark);
+    row.style.display = show ? "" : "none";
+    if (show) shownTotal++;
+  });
+  // phases
+  PHASES.forEach(function(p){
+    var d = 0, hold = false, flag = false, vis = 0;
+    p.items.forEach(function(m){ var s = st(m.id); if (s.done) d++; if (s.mark === "hold") hold = true; if (s.mark === "flag") flag = true; if ($("row-" + m.id).style.display !== "none") vis++; });
+    var cls = "";
+    if (flag) cls = "r";
+    else if (d === p.items.length) cls = "g";
+    else if (hold) cls = "y";
+    else if (nx && nx.phase === p) cls = "b";
+    else if (d > 0) cls = "b";
+    $("dot-" + p.id).className = "dot " + cls;
+    $("pdot-" + p.id).className = "dot " + cls;
+    $("cnt-" + p.id).textContent = d + " / " + p.items.length + " COMPLETE";
+    $("pc-" + p.id).textContent = d + "/" + p.items.length;
+    $("empty-" + p.id).style.display = vis === 0 ? "" : "none";
+  });
+  $("progTxt").textContent = done + " / " + ALL.length + " MILESTONES COMPLETE";
+  $("progBar").style.width = (100 * done / ALL.length) + "%";
+  if (nx) {
+    var smx = schedMs(nx);
+    $("nextTxt").innerHTML = 'NEXT: <b>' + nx.phase.pid + ' · ' + nx.n + '</b> · ' + fmtT(nx.t) + (smx !== null ? ' · ' + fmtCSTClock(smx) + ' CST' + (dayTag(smx, t0) ? ' ' + dayTag(smx, t0) : '') : '');
+  } else { $("nextTxt").innerHTML = '<b style="color:var(--go)">ALL MILESTONES COMPLETE</b>'; }
+  var inp = $("t0Input");
+  if (document.activeElement !== inp) { var v = fmtCSTInput(t0); if (inp.value !== v) inp.value = v; }
+}
+
+function tick(){
+  var now = Date.now(), t0 = t0Epoch();
+  var diff = (now - t0) / 1000;
+  var v = $("cdVal");
+  if (diff < 0) { $("cdLbl").textContent = "T− TO LIFTOFF"; v.textContent = "T− " + fmtDur(Math.ceil(-diff)); v.classList.remove("tplus"); }
+  else { $("cdLbl").textContent = "T+ SINCE LIFTOFF"; v.textContent = "T+ " + fmtDur(diff); v.classList.add("tplus"); }
+  $("clkCST").textContent = fmtCSTClock(now);
+  $("clkUTC").textContent = fmtUTC(now);
+  render();
+}
+
+function toast(msg){ var t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toast._h); toast._h = setTimeout(function(){ t.style.display = "none"; }, 2600); }
+
+function missionLog(){
+  var t0 = t0Epoch(), now = Date.now();
+  var L = [];
+  L.push("STARBASE FLIGHT DIRECTOR CHECKLIST · STARSHIP FLIGHT 16");
+  L.push("T-0: " + fmtCSTClock(t0) + " CST " + DAYS[cstParts(t0).wd] + " " + pad(cstParts(t0).mo) + "/" + pad(cstParts(t0).da) + "/" + cstParts(t0).y + " (" + fmtUTC(t0) + " UTC)");
+  L.push("Log generated: " + fmtCSTClock(now) + " CST");
+  var d = 0; ALL.forEach(function(m){ if (st(m.id).done) d++; });
+  L.push("Progress: " + d + " / " + ALL.length + " milestones complete");
+  PHASES.forEach(function(p){
+    L.push(""); L.push(p.pid + " " + p.name);
+    p.items.forEach(function(m){
+      var s = st(m.id), sm = schedMs(m);
+      var mark = s.done ? "[x]" : "[ ]";
+      var sched = fmtT(m.t) + (sm !== null ? " (" + fmtCSTClock(sm) + " CST" + (dayTag(sm, t0) ? " " + dayTag(sm, t0) : "") + ")" : "");
+      var line = "  " + mark + " " + sched + " · " + m.n;
+      if (s.done && s.at) { var rel = (s.at - t0)/1000; line += " — done " + fmtCSTClock(s.at) + " CST / " + (rel < 0 ? "T−" : "T+") + fmtDur(rel); }
+      if (s.mark) line += " — " + s.mark.toUpperCase();
+      L.push(line);
+    });
+  });
+  L.push(""); L.push("Timeline: SpaceX Starship Flight 16 (all times approximate).");
+  return L.join("\n");
+}
+
+function copyLog(){
+  var txt = missionLog();
+  function fallback(){ var b = $("logbox"); $("logText").value = txt; b.classList.add("on"); $("logText").focus(); $("logText").select(); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function(){ toast("MISSION LOG COPIED TO CLIPBOARD"); }, fallback);
+  } else { fallback(); }
+}
+
+function init(){
+  load();
+  buildDOM();
+  $("phases").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-act]"); if (!b) return;
+    var id = b.dataset.id, s = st(id);
+    if (b.dataset.act === "done") { s.done = !s.done; s.at = s.done ? Date.now() : null; }
+    else if (b.dataset.act === "mark") { s.mark = s.mark === "" ? "hold" : (s.mark === "hold" ? "flag" : ""); }
+    save(); render();
+  });
+  $("pills").addEventListener("click", function(e){ var b = e.target.closest("[data-go]"); if (b) { var el = $(b.dataset.go); if (el) el.scrollIntoView({behavior:"smooth", block:"start"}); } });
+  $("filterTabs").addEventListener("click", function(e){
+    var b = e.target.closest("[data-f]"); if (!b) return;
+    filter = b.dataset.f;
+    Array.prototype.forEach.call($("filterTabs").children, function(x){ x.classList.toggle("on", x === b); });
+    render();
+  });
+  $("t0Input").addEventListener("change", function(){
+    var v = $("t0Input").value;
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v)) v += ":00";
+    if (!isNaN(cstToEpoch(v))) { state.t0 = v; save(); tick(); toast("T-0 SET TO " + fmtCSTClock(t0Epoch()) + " CST · SCHEDULE RECALCULATED"); }
+    else { toast("INVALID T-0"); render(); }
+  });
+  $("t0Reset").addEventListener("click", function(){ state.t0 = DEFAULT_T0; save(); $("t0Input").blur(); tick(); toast("T-0 RESTORED TO 3:01:00 PM CST"); });
+  $("jumpBtn").addEventListener("click", function(){
+    var m = currentTarget(Date.now());
+    if (!m) { toast("ALL MILESTONES COMPLETE"); return; }
+    if ($("row-" + m.id).style.display === "none") { filter = "all"; Array.prototype.forEach.call($("filterTabs").children, function(x){ x.classList.toggle("on", x.dataset.f === "all"); }); render(); }
+    $("row-" + m.id).scrollIntoView({behavior:"smooth", block:"center"});
+  });
+  $("copyBtn").addEventListener("click", copyLog);
+  $("logClose").addEventListener("click", function(){ $("logbox").classList.remove("on"); });
+  $("resetBtn").addEventListener("click", function(){
+    if (window.confirm("Reset all checklist items, holds/flags, and T-0 to defaults?")) { state = { t0: DEFAULT_T0, items: {} }; save(); filter = "all"; Array.prototype.forEach.call($("filterTabs").children, function(x){ x.classList.toggle("on", x.dataset.f === "all"); }); $("t0Input").blur(); tick(); toast("CHECKLIST RESET"); }
+  });
+  tick();
+  setInterval(tick, 1000);
+  window.__f16 = { state: function(){ return JSON.parse(JSON.stringify(state)); }, log: missionLog, count: ALL.length };
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+</body>
+</html>
