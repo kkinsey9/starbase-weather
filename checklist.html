@@ -165,6 +165,10 @@ main{max-width:1560px;margin:0 auto;padding:14px 16px 40px}
 .syncpill.local{color:var(--watch);border-color:rgba(245,166,35,.45)}
 .syncpill.local .sd{background:var(--watch);box-shadow:0 0 8px rgba(245,166,35,.6)}
 .sync .btn{padding:7px 10px;font-size:11px}
+.livewatch{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,59,48,.65);background:rgba(255,59,48,.14);color:#ffd6d3;padding:7px 11px;font-size:11px;font-weight:700;letter-spacing:.1em;min-height:34px;white-space:nowrap;text-decoration:none}
+.livewatch:hover{background:rgba(255,59,48,.24);border-color:var(--caution);text-decoration:none}
+.livewatch i{width:8px;height:8px;border-radius:50%;background:var(--caution);box-shadow:0 0 8px rgba(255,59,48,.85);display:inline-block}
+@media (max-width:780px){.sync{flex-wrap:wrap}.livewatch{flex-basis:100%;justify-content:center;min-height:42px}}
 .livefeed{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:#05080c;font-size:12px;min-width:0}
 .livefeed .lf-tag{flex:none;font-size:10px;letter-spacing:.14em;color:var(--txt);border:1px solid var(--line2);padding:2px 6px;display:inline-flex;align-items:center;gap:6px}
 .livefeed .lf-tag i{width:7px;height:7px;border-radius:50%;background:var(--go);display:inline-block}
@@ -235,7 +239,7 @@ main{max-width:1560px;margin:0 auto;padding:14px 16px 40px}
   <div class="topbar-in">
     <div class="brand">
       <div class="t1">STARBASE FLIGHT DIRECTOR CHECKLIST</div>
-      <div class="t2">STARSHIP FLIGHT 16 · GO FOR PROP LOAD → SHIP CATCH<span class="sep">·</span><a href="./index.html">◂ WEATHER CONSOLE</a><span class="sep">·</span><a href="./range.html">RANGE SAFETY</a></div>
+      <div class="t2">STARSHIP FLIGHT 16 · GO FOR PROP LOAD → SHIP CATCH<span class="sep">·</span><a href="./index.html">◂ WEATHER CONSOLE</a><span class="sep">·</span><a href="./range.html">RANGE SAFETY</a><span class="sep">·</span><a href="https://x.com/SpaceX" target="_blank" rel="noopener">@SPACEX ON X ↗</a></div>
     </div>
     <div class="cd"><div class="lbl" id="cdLbl">T− TO LIFTOFF</div><div class="val" id="cdVal">T− --:--:--</div></div>
     <div class="clocks">
@@ -244,7 +248,7 @@ main{max-width:1560px;margin:0 auto;padding:14px 16px 40px}
     </div>
     <label class="tgt">T-0 (CST) <input type="datetime-local" id="t0Input" step="1"> <button class="btn" id="t0Reset" type="button" title="Clear manual T-0 and follow the selected anchor">AUTO T-0</button></label>
     <div class="anchor" id="anchorToggle" role="group" aria-label="Schedule anchor"><button type="button" data-anchor="target" id="ancTarget">TARGET T-0 (3:10 PM)</button><button type="button" data-anchor="prop" id="ancProp">PROP LOAD (2:12 PM)</button></div>
-    <div class="sync"><span class="syncpill" id="syncPill"><i class="sd"></i><span id="syncTxt">SYNCING…</span></span><button class="btn" id="syncBtn" type="button">SYNC NOW</button></div>
+    <div class="sync"><span class="syncpill" id="syncPill"><i class="sd"></i><span id="syncTxt">SYNCING…</span></span><button class="btn" id="syncBtn" type="button">SYNC NOW</button><a class="livewatch" href="https://x.com/i/broadcasts/2YRrVkRznZoApm" target="_blank" rel="noopener"><i></i>WATCH LIVE ON @SPACEX ↗</a></div>
   </div>
 </header>
 <nav class="jump"><a href="#p01">P-01</a><a href="#p02">P-02</a><a href="#p03">P-03</a><a href="#p04">P-04</a><a href="#p05">P-05</a></nav>
