@@ -243,7 +243,7 @@ main{max-width:1560px;margin:0 auto;padding:14px 16px 40px}
       <div><span class="lbl">UTC</span><span class="v" id="clkUTC">--:--:--</span></div>
     </div>
     <label class="tgt">T-0 (CST) <input type="datetime-local" id="t0Input" step="1"> <button class="btn" id="t0Reset" type="button" title="Clear manual T-0 and follow the selected anchor">AUTO T-0</button></label>
-    <div class="anchor" id="anchorToggle" role="group" aria-label="Schedule anchor"><button type="button" data-anchor="prop" id="ancProp">ANCHOR: PROP LOAD (2:12 PM)</button><button type="button" data-anchor="target" id="ancTarget">TARGET T-0 (3:10 PM)</button></div>
+    <div class="anchor" id="anchorToggle" role="group" aria-label="Schedule anchor"><button type="button" data-anchor="target" id="ancTarget">TARGET T-0 (3:10 PM)</button><button type="button" data-anchor="prop" id="ancProp">PROP LOAD (2:12 PM)</button></div>
     <div class="sync"><span class="syncpill" id="syncPill"><i class="sd"></i><span id="syncTxt">SYNCING…</span></span><button class="btn" id="syncBtn" type="button">SYNC NOW</button></div>
   </div>
 </header>
@@ -251,13 +251,13 @@ main{max-width:1560px;margin:0 auto;padding:14px 16px 40px}
 <main>
 <section class="panel" id="qr">
   <div class="ph"><span class="pid">QR</span><h2>QUICK-READ MISSION PROGRESS</h2><span class="sub" id="qrSub">STARSHIP FLIGHT 16 · MON 12/21/2026 · LIFTOFF TARGET 3:10 PM CST</span></div>
-  <div class="feed" id="liveFeed"><div class="feedh"><span class="lf-tag"><i></i>LATEST @SPACEX &amp; @ELONMUSK</span><span class="lf-status" id="lfStatus">—</span><span class="anchor-note" id="anchorNote"></span></div><ol id="feedList"><li><span class="ft">—</span></li></ol></div>
+  <div class="feed" id="liveFeed"><div class="feedh"><span class="lf-tag"><i></i>LATEST @SPACEX & @ELONMUSK</span><span class="lf-status" id="lfStatus">—</span><span class="anchor-note" id="anchorNote"></span></div><ol id="feedList"><li><span class="ft">—</span></li></ol></div>
   <div class="pb">
     <div class="prog-top"><span class="big" id="progTxt">0 / 0 MILESTONES COMPLETE</span><span class="nxt" id="nextTxt"></span></div>
     <div class="progbar"><i id="progBar"></i></div>
     <div class="pills" id="pills"></div>
     <div class="legend-inline"><span><i class="dot g"></i>COMPLETE</span><span><i class="dot b"></i>IN PROGRESS (CURRENT PHASE)</span><span><i class="dot"></i>NOT STARTED</span></div>
-    <div class="src"><b>Timeline source:</b> SpaceX, <a href="https://www.spacex.com/launches/starship-flight-16" target="_blank" rel="noopener">Starship Flight 16 mission page</a> (Countdown &amp; Flight Timeline, “All Times Approximate”). Scheduled times are SpaceX’s approximate published times. “Tower Safing” is a closeout step added for this checklist and has no published time. @SpaceX posted “Go for propellant load” at 2:12:39 PM CST (T−00:50:00), so the <b>PROP LOAD</b> anchor sets T-0 to 3:02:39 PM CST and shifts every CST time to match; <b>TARGET T-0</b> uses SpaceX’s announced 3:10 PM CST target. Times and posts follow the live <a href="./flight16-status.json" target="_blank" rel="noopener">flight16-status.json</a> feed, and T-0 can also be edited above.</div>
+    <div class="src"><b>Timeline source:</b> SpaceX, <a href="https://www.spacex.com/launches/starship-flight-16" target="_blank" rel="noopener">Starship Flight 16 mission page</a> (Countdown & Flight Timeline, “All Times Approximate”). Scheduled times are SpaceX’s approximate published times. “Tower Safing” is a closeout step added for this checklist and has no published time. @SpaceX posted “Go for propellant load” at 2:12:39 PM CST (T−00:50:00), so the <b>PROP LOAD</b> anchor sets T-0 to 3:02:39 PM CST and shifts every CST time to match; <b>TARGET T-0</b> uses SpaceX’s announced 3:10 PM CST target. Times and posts follow the live <a href="./flight16-status.json" target="_blank" rel="noopener">flight16-status.json</a> feed, and T-0 can also be edited above.</div>
   </div>
 </section>
 
@@ -370,8 +370,8 @@ main{max-width:1560px;margin:0 auto;padding:14px 16px 40px}
 <script>
 (function(){
 "use strict";
-var KEY = "starbase-f16-checklist-v2";
-var OLD_KEY = "starbase-f16-checklist-v1";
+var KEY = "starbase-f16-checklist-v3";
+var OLD_KEY = "starbase-f16-checklist-v2";
 var DEFAULT_T0 = "2026-12-21T15:10:00"; // CST (UTC-6) · @SpaceX 2:12 PM CST: liftoff targeted 3:10 p.m. CT
 var CST_OFF = -6 * 3600 * 1000;
 
@@ -429,7 +429,7 @@ var PHASES = [
 var ALL = [];
 PHASES.forEach(function(p){ p.items.forEach(function(m){ m.phase = p; ALL.push(m); }); });
 
-var state = { overrides: {}, anchor: "prop", manualT0: null, manualT0At: null, liveT0Seen: null, liveT0SeenAt: null, liveT0ArrivedAt: null };
+var state = { overrides: {}, anchor: "target", manualT0: null, manualT0At: null, liveT0Seen: null, liveT0SeenAt: null, liveT0ArrivedAt: null };
 var live = null;          // current status JSON (live fetch or embedded fallback)
 var syncMode = "pending"; // "live" | "local"
 var lastSyncAt = null;    // last successful live fetch
@@ -453,7 +453,7 @@ function load(){
       var oldRaw = localStorage.getItem(OLD_KEY);
       if (oldRaw) {
         var o = JSON.parse(oldRaw);
-        if (o && o.items && typeof o.items === "object") {
+        if (o && o.overrides && typeof o.overrides === "object") { state.overrides = o.overrides; } else if (o && o.items && typeof o.items === "object") {
           Object.keys(o.items).forEach(function(id){
             var it = o.items[id] || {};
             if (it.done || it.mark === "hold" || it.mark === "flag") state.overrides[id] = { done: !!it.done, at: it.done ? (it.at || null) : null, mark: (it.mark === "hold" || it.mark === "flag") ? it.mark : "" };
@@ -505,7 +505,7 @@ function manualT0Active(){
 }
 function t0Epoch(){
   var e = manualT0Active() ? cstToEpoch(state.manualT0) : anchorT0Ms();
-  return isNaN(e) ? propT0Ms() : e;
+  return isNaN(e) ? cstToEpoch(liveT0Wall()) : e;
 }
 function pad(n, w){ n = String(Math.abs(n)); while (n.length < (w||2)) n = "0" + n; return n; }
 // Parse "YYYY-MM-DDTHH:MM[:SS]" as CST wall time -> epoch ms
@@ -720,7 +720,7 @@ function relTime(ms){
   if (d < 86400) return Math.floor(d / 3600) + "h " + Math.floor((d % 3600) / 60) + "m ago";
   return Math.floor(d / 86400) + "d ago";
 }
-function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': String.fromCharCode(34), "'": String.fromCharCode(39) }[c]; }); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&", "<": "<", ">": ">", '"': String.fromCharCode(34), "'": String.fromCharCode(39) }[c]; }); }
 function cleanText(t){ return String(t || "").replace(/\s*https:\/\/t\.co\/\w+/g, "").trim(); }
 function postHandle(p){ var hd = p && p.handle ? String(p.handle) : "@SpaceX"; if (hd.charAt(0) !== "@") hd = "@" + hd; return hd; }
 function safeUrl(u){ return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : ""; }
@@ -863,7 +863,7 @@ function init(){
   $("copyBtn").addEventListener("click", copyLog);
   $("logClose").addEventListener("click", function(){ $("logbox").classList.remove("on"); });
   $("resetBtn").addEventListener("click", function(){
-    if (window.confirm("Reset all checklist items, anchor, and T-0? Local overrides will be cleared and the checklist will re-sync from the live @SpaceX feed.")) { state = { overrides: {}, anchor: "prop", manualT0: null, manualT0At: null, liveT0Seen: state.liveT0Seen, liveT0SeenAt: state.liveT0SeenAt, liveT0ArrivedAt: state.liveT0SeenAt }; save(); try { localStorage.removeItem(OLD_KEY); } catch(e) {} filter = "all"; Array.prototype.forEach.call($("filterTabs").children, function(x){ x.classList.toggle("on", x.dataset.f === "all"); }); $("t0Input").blur(); tick(); toast("CHECKLIST RESET · RE-SYNCING LIVE STATUS"); poll(false); }
+    if (window.confirm("Reset all checklist items, anchor, and T-0? Local overrides will be cleared and the checklist will re-sync from the live @SpaceX feed.")) { state = { overrides: {}, anchor: "target", manualT0: null, manualT0At: null, liveT0Seen: state.liveT0Seen, liveT0SeenAt: state.liveT0SeenAt, liveT0ArrivedAt: state.liveT0SeenAt }; save(); try { localStorage.removeItem(OLD_KEY); } catch(e) {} filter = "all"; Array.prototype.forEach.call($("filterTabs").children, function(x){ x.classList.toggle("on", x.dataset.f === "all"); }); $("t0Input").blur(); tick(); toast("CHECKLIST RESET · RE-SYNCING LIVE STATUS"); poll(false); }
   });
   var emb0 = embeddedStatus(); if (emb0) { live = emb0; }
   renderLiveUI();
