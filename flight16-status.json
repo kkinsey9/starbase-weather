@@ -1,16 +1,25 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T21:42:28Z",
+  "updatedAt": "2026-12-21T21:49:59Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "ORBITAL INSERTION COMPLETE · STARSHIP IN ORBIT",
+  "statusText": "STARSHIP IN ORBIT",
   "latestPost": {
-    "handle": "@SpaceX",
-    "text": "Starship performs its orbital insertion burn and is now orbiting Earth https://t.co/p1FQZWPc4W",
-    "url": "https://x.com/SpaceX/status/2135128499014787518",
-    "postedAt": "2026-12-21T21:41:17Z"
+    "handle": "@elonmusk",
+    "text": "Starship now in orbit https://t.co/Vy5GAVEa3T",
+    "url": "https://x.com/elonmusk/status/2135128828116611551",
+    "postedAt": "2026-12-21T21:42:36Z"
   },
   "recentPosts": [
+    {
+      "handle": "@elonmusk",
+      "text": "Starship now in orbit https://t.co/Vy5GAVEa3T",
+      "url": "https://x.com/elonmusk/status/2135128828116611551",
+      "postedAt": "2026-12-21T21:42:36Z",
+      "milestoneIds": [
+        "m22"
+      ]
+    },
     {
       "handle": "@SpaceX",
       "text": "Starship performs its orbital insertion burn and is now orbiting Earth https://t.co/p1FQZWPc4W",
@@ -87,13 +96,6 @@
       "milestoneIds": [
         "m12"
       ]
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Clock has resumed counting down",
-      "url": "https://x.com/SpaceX/status/2135121444560388385",
-      "postedAt": "2026-12-21T21:13:15Z",
-      "milestoneIds": []
     }
   ],
   "milestones": {
