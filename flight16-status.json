@@ -1,19 +1,78 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T20:37:07Z",
+  "updatedAt": "2026-12-21T20:41:59Z",
+  "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
   "statusText": "PROPELLANT LOAD UNDERWAY · TARGETING 3:10 PM CST",
   "latestPost": {
+    "handle": "@SpaceX",
     "text": "Propellant load is underway for today’s launch",
     "url": "https://x.com/SpaceX/status/2135112233546108970",
     "postedAt": "2026-12-21T20:36:39Z"
   },
+  "recentPosts": [
+    {
+      "handle": "@SpaceX",
+      "text": "Propellant load is underway for today’s launch",
+      "url": "https://x.com/SpaceX/status/2135112233546108970",
+      "postedAt": "2026-12-21T20:36:39Z",
+      "milestoneIds": [
+        "m02"
+      ]
+    },
+    {
+      "handle": "@SpaceX",
+      "text": "Watch Starship Flight 16",
+      "url": "https://x.com/SpaceX/status/2135109818964717922",
+      "postedAt": "2026-12-21T20:27:03Z",
+      "milestoneIds": []
+    },
+    {
+      "handle": "@elonmusk",
+      "text": "Starship liftoff in 45 minutes!",
+      "url": "https://x.com/elonmusk/status/2135109466072957273",
+      "postedAt": "2026-12-21T20:25:39Z",
+      "milestoneIds": []
+    },
+    {
+      "handle": "@SpaceX",
+      "text": "Go for propellant load. Liftoff is targeted for 3:10 p.m. CT",
+      "url": "https://x.com/SpaceX/status/2135106194687570190",
+      "postedAt": "2026-12-21T20:12:39Z",
+      "milestoneIds": [
+        "m01"
+      ]
+    },
+    {
+      "handle": "@SpaceX",
+      "text": "Starship Flight 16 is targeted to lift off from Starbase later today during a 75-minute window that opens at 3:00 p.m. CT. Live coverage of the mission begins ~40 minutes before launch",
+      "url": "https://x.com/SpaceX/status/2135091171445903834",
+      "postedAt": "2026-12-21T19:12:58Z",
+      "milestoneIds": []
+    }
+  ],
   "milestones": {
     "m01": {
       "done": true,
-      "flag": null,
       "actualAt": "2026-12-21T20:12:39Z",
-      "source": "@SpaceX"
+      "source": "@SpaceX",
+      "post": {
+        "handle": "@SpaceX",
+        "text": "Go for propellant load. Liftoff is targeted for 3:10 p.m. CT",
+        "url": "https://x.com/SpaceX/status/2135106194687570190",
+        "postedAt": "2026-12-21T20:12:39Z"
+      }
+    },
+    "m02": {
+      "done": true,
+      "actualAt": "2026-12-21T20:36:39Z",
+      "source": "@SpaceX",
+      "post": {
+        "handle": "@SpaceX",
+        "text": "Propellant load is underway for today’s launch",
+        "url": "https://x.com/SpaceX/status/2135112233546108970",
+        "postedAt": "2026-12-21T20:36:39Z"
+      }
     }
   }
 }
