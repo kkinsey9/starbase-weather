@@ -1,16 +1,26 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T21:40:53Z",
+  "updatedAt": "2026-12-21T21:42:28Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "GO FOR ORBIT · ORBITAL INSERTION BURN UPCOMING",
+  "statusText": "ORBITAL INSERTION COMPLETE · STARSHIP IN ORBIT",
   "latestPost": {
-    "handle": "@elonmusk",
-    "text": "Fourth catch today https://t.co/PmgtlqIhGy",
-    "url": "https://x.com/elonmusk/status/2135127761740050755",
-    "postedAt": "2026-12-21T21:38:21Z"
+    "handle": "@SpaceX",
+    "text": "Starship performs its orbital insertion burn and is now orbiting Earth https://t.co/p1FQZWPc4W",
+    "url": "https://x.com/SpaceX/status/2135128499014787518",
+    "postedAt": "2026-12-21T21:41:17Z"
   },
   "recentPosts": [
+    {
+      "handle": "@SpaceX",
+      "text": "Starship performs its orbital insertion burn and is now orbiting Earth https://t.co/p1FQZWPc4W",
+      "url": "https://x.com/SpaceX/status/2135128499014787518",
+      "postedAt": "2026-12-21T21:41:17Z",
+      "milestoneIds": [
+        "m21",
+        "m22"
+      ]
+    },
     {
       "handle": "@elonmusk",
       "text": "Fourth catch today https://t.co/PmgtlqIhGy",
@@ -83,13 +93,6 @@
       "text": "Clock has resumed counting down",
       "url": "https://x.com/SpaceX/status/2135121444560388385",
       "postedAt": "2026-12-21T21:13:15Z",
-      "milestoneIds": []
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "T-60 seconds and holding. Teams are using this time for final checks. All systems continue to look good for today’s flight test",
-      "url": "https://x.com/SpaceX/status/2135120670585754087",
-      "postedAt": "2026-12-21T21:10:11Z",
       "milestoneIds": []
     }
   ],
@@ -169,6 +172,28 @@
         "text": "Starship’s ascent burn is complete. Starship is now on a planned suborbital trajectory as teams check systems to confirm we are good to proceed to orbit today https://t.co/L4HuWcjiNZ",
         "url": "https://x.com/SpaceX/status/2135124257197773185",
         "postedAt": "2026-12-21T21:24:26Z"
+      }
+    },
+    "m21": {
+      "done": true,
+      "actualAt": "2026-12-21T21:41:17Z",
+      "source": "@SpaceX",
+      "post": {
+        "handle": "@SpaceX",
+        "text": "Starship performs its orbital insertion burn and is now orbiting Earth https://t.co/p1FQZWPc4W",
+        "url": "https://x.com/SpaceX/status/2135128499014787518",
+        "postedAt": "2026-12-21T21:41:17Z"
+      }
+    },
+    "m22": {
+      "done": true,
+      "actualAt": "2026-12-21T21:41:17Z",
+      "source": "@SpaceX",
+      "post": {
+        "handle": "@SpaceX",
+        "text": "Starship performs its orbital insertion burn and is now orbiting Earth https://t.co/p1FQZWPc4W",
+        "url": "https://x.com/SpaceX/status/2135128499014787518",
+        "postedAt": "2026-12-21T21:41:17Z"
       }
     }
   }
