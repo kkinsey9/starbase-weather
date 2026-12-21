@@ -1,16 +1,32 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T22:16:05Z",
+  "updatedAt": "2026-12-21T22:32:33Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "PAYLOAD DEPLOYMENT UNDERWAY · 24 STARLINK V3 SATELLITES",
+  "statusText": "PAYLOAD DEPLOY COMPLETE · STARSHIP IN LONG COAST PHASE (~21 HRS)",
   "latestPost": {
     "handle": "@SpaceX",
-    "text": "Views from orbit powered by @Starlink https://t.co/DrjZgYouCY",
-    "url": "https://x.com/SpaceX/status/2135137118473035847",
-    "postedAt": "2026-12-21T22:15:32Z"
+    "text": "Starship is now in a long coast phase around Earth. Teams will monitor Starship’s systems as it orbits Earth for the next ~21 hours. The flight control team has several options to end the mission early and return Starship to precleared areas of the Pacific Ocean if needed, but all systems currently look good",
+    "url": "https://x.com/SpaceX/status/2135141196024430752",
+    "postedAt": "2026-12-21T22:31:44Z"
   },
   "recentPosts": [
+    {
+      "handle": "@SpaceX",
+      "text": "Starship is now in a long coast phase around Earth. Teams will monitor Starship’s systems as it orbits Earth for the next ~21 hours. The flight control team has several options to end the mission early and return Starship to precleared areas of the Pacific Ocean if needed, but all systems currently look good",
+      "url": "https://x.com/SpaceX/status/2135141196024430752",
+      "postedAt": "2026-12-21T22:31:44Z",
+      "milestoneIds": []
+    },
+    {
+      "handle": "@SpaceX",
+      "text": "Payload deploy complete. All 24 @Starlink V3 satellites are in orbit https://t.co/sUH9bq9PJj",
+      "url": "https://x.com/SpaceX/status/2135140756843069584",
+      "postedAt": "2026-12-21T22:30:00Z",
+      "milestoneIds": [
+        "m24"
+      ]
+    },
     {
       "handle": "@SpaceX",
       "text": "Views from orbit powered by @Starlink https://t.co/DrjZgYouCY",
@@ -73,24 +89,6 @@
       "url": "https://x.com/elonmusk/status/2135124498743464277",
       "postedAt": "2026-12-21T21:25:23Z",
       "milestoneIds": []
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Starship’s ascent burn is complete. Starship is now on a planned suborbital trajectory as teams check systems to confirm we are good to proceed to orbit today https://t.co/L4HuWcjiNZ",
-      "url": "https://x.com/SpaceX/status/2135124257197773185",
-      "postedAt": "2026-12-21T21:24:26Z",
-      "milestoneIds": [
-        "m20"
-      ]
-    },
-    {
-      "handle": "@elonmusk",
-      "text": "We caught the Booster!! 🚀🚀❤️❤️ https://t.co/NnEtPIrI2j",
-      "url": "https://x.com/elonmusk/status/2135124215925707195",
-      "postedAt": "2026-12-21T21:24:16Z",
-      "milestoneIds": [
-        "m19"
-      ]
     }
   ],
   "milestones": {
@@ -202,6 +200,17 @@
         "text": "Deployment of 24 @Starlink V3 satellites underway https://t.co/aVXdExlCON",
         "url": "https://x.com/SpaceX/status/2135132957543161906",
         "postedAt": "2026-12-21T21:59:00Z"
+      }
+    },
+    "m24": {
+      "done": true,
+      "actualAt": "2026-12-21T22:30:00Z",
+      "source": "@SpaceX",
+      "post": {
+        "handle": "@SpaceX",
+        "text": "Payload deploy complete. All 24 @Starlink V3 satellites are in orbit https://t.co/sUH9bq9PJj",
+        "url": "https://x.com/SpaceX/status/2135140756843069584",
+        "postedAt": "2026-12-21T22:30:00Z"
       }
     }
   }
