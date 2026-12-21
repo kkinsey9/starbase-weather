@@ -1,16 +1,32 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T21:49:59Z",
+  "updatedAt": "2026-12-21T22:00:37Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "STARSHIP IN ORBIT",
+  "statusText": "PAYLOAD DEPLOYMENT UNDERWAY · 24 STARLINK V3 SATELLITES",
   "latestPost": {
     "handle": "@elonmusk",
-    "text": "Starship now in orbit https://t.co/Vy5GAVEa3T",
-    "url": "https://x.com/elonmusk/status/2135128828116611551",
-    "postedAt": "2026-12-21T21:42:36Z"
+    "text": "Each Starlink V3 satellite has >10X the bandwidth of V2 https://t.co/usIA08Dpil",
+    "url": "https://x.com/elonmusk/status/2135133225840472487",
+    "postedAt": "2026-12-21T22:00:04Z"
   },
   "recentPosts": [
+    {
+      "handle": "@elonmusk",
+      "text": "Each Starlink V3 satellite has >10X the bandwidth of V2 https://t.co/usIA08Dpil",
+      "url": "https://x.com/elonmusk/status/2135133225840472487",
+      "postedAt": "2026-12-21T22:00:04Z",
+      "milestoneIds": []
+    },
+    {
+      "handle": "@SpaceX",
+      "text": "Deployment of 24 @Starlink V3 satellites underway https://t.co/aVXdExlCON",
+      "url": "https://x.com/SpaceX/status/2135132957543161906",
+      "postedAt": "2026-12-21T21:59:00Z",
+      "milestoneIds": [
+        "m23"
+      ]
+    },
     {
       "handle": "@elonmusk",
       "text": "Starship now in orbit https://t.co/Vy5GAVEa3T",
@@ -76,25 +92,6 @@
       "postedAt": "2026-12-21T21:21:35Z",
       "milestoneIds": [
         "m19"
-      ]
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Hot-staging separation! Starship’s Raptor engines have ignited, and the Super Heavy is boosting back toward Starbase for a catch https://t.co/YmFf7JxJdW",
-      "url": "https://x.com/SpaceX/status/2135122586644189635",
-      "postedAt": "2026-12-21T21:17:47Z",
-      "milestoneIds": [
-        "m15",
-        "m16"
-      ]
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Liftoff of Starship! https://t.co/yumdoNmyGE",
-      "url": "https://x.com/SpaceX/status/2135121847352004900",
-      "postedAt": "2026-12-21T21:14:51Z",
-      "milestoneIds": [
-        "m12"
       ]
     }
   ],
@@ -196,6 +193,17 @@
         "text": "Starship performs its orbital insertion burn and is now orbiting Earth https://t.co/p1FQZWPc4W",
         "url": "https://x.com/SpaceX/status/2135128499014787518",
         "postedAt": "2026-12-21T21:41:17Z"
+      }
+    },
+    "m23": {
+      "done": true,
+      "actualAt": "2026-12-21T21:59:00Z",
+      "source": "@SpaceX",
+      "post": {
+        "handle": "@SpaceX",
+        "text": "Deployment of 24 @Starlink V3 satellites underway https://t.co/aVXdExlCON",
+        "url": "https://x.com/SpaceX/status/2135132957543161906",
+        "postedAt": "2026-12-21T21:59:00Z"
       }
     }
   }
