@@ -720,7 +720,7 @@ function relTime(ms){
   if (d < 86400) return Math.floor(d / 3600) + "h " + Math.floor((d % 3600) / 60) + "m ago";
   return Math.floor(d / 86400) + "d ago";
 }
-function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': """, "'": "&#39;" }[c]; }); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': String.fromCharCode(34), "'": String.fromCharCode(39) }[c]; }); }
 function cleanText(t){ return String(t || "").replace(/\s*https:\/\/t\.co\/\w+/g, "").trim(); }
 function postHandle(p){ var hd = p && p.handle ? String(p.handle) : "@SpaceX"; if (hd.charAt(0) !== "@") hd = "@" + hd; return hd; }
 function safeUrl(u){ return (typeof u === "string" && /^https?:\/\//i.test(u)) ? u : ""; }
