@@ -1,16 +1,41 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T21:23:54Z",
+  "updatedAt": "2026-12-21T21:27:20Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "BOOSTER CAUGHT BY MECHAZILLA",
+  "statusText": "ASCENT BURN COMPLETE · SUBORBITAL TRAJECTORY",
   "latestPost": {
-    "handle": "@SpaceX",
-    "text": "Super Heavy has been caught by Mechazilla! https://t.co/lqsrIwiS50",
-    "url": "https://x.com/SpaceX/status/2135123539711697034",
-    "postedAt": "2026-12-21T21:21:35Z"
+    "handle": "@elonmusk",
+    "text": "Starship launch livestream https://t.co/TO1mtzTDnU",
+    "url": "https://x.com/elonmusk/status/2135124498743464277",
+    "postedAt": "2026-12-21T21:25:23Z"
   },
   "recentPosts": [
+    {
+      "handle": "@elonmusk",
+      "text": "Starship launch livestream https://t.co/TO1mtzTDnU",
+      "url": "https://x.com/elonmusk/status/2135124498743464277",
+      "postedAt": "2026-12-21T21:25:23Z",
+      "milestoneIds": []
+    },
+    {
+      "handle": "@SpaceX",
+      "text": "Starship’s ascent burn is complete. Starship is now on a planned suborbital trajectory as teams check systems to confirm we are good to proceed to orbit today https://t.co/L4HuWcjiNZ",
+      "url": "https://x.com/SpaceX/status/2135124257197773185",
+      "postedAt": "2026-12-21T21:24:26Z",
+      "milestoneIds": [
+        "m20"
+      ]
+    },
+    {
+      "handle": "@elonmusk",
+      "text": "We caught the Booster!! 🚀🚀❤️❤️ https://t.co/NnEtPIrI2j",
+      "url": "https://x.com/elonmusk/status/2135124215925707195",
+      "postedAt": "2026-12-21T21:24:16Z",
+      "milestoneIds": [
+        "m19"
+      ]
+    },
     {
       "handle": "@SpaceX",
       "text": "Super Heavy has been caught by Mechazilla! https://t.co/lqsrIwiS50",
@@ -65,29 +90,6 @@
       "text": "Today’s flight will deploy 24 @Starlink V3 satellites, furthering our goal of Starlink becoming 51% of the internet https://t.co/AW4xlzPkqA",
       "url": "https://x.com/SpaceX/status/2135119342614245502",
       "postedAt": "2026-12-21T21:04:54Z",
-      "milestoneIds": []
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "The mission profile for Starship Flight 16 https://t.co/5rgTraIINP",
-      "url": "https://x.com/SpaceX/status/2135119189954449479",
-      "postedAt": "2026-12-21T21:04:18Z",
-      "milestoneIds": []
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Propellant load is underway for today’s launch",
-      "url": "https://x.com/SpaceX/status/2135112233546108970",
-      "postedAt": "2026-12-21T20:36:39Z",
-      "milestoneIds": [
-        "m02"
-      ]
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Watch Starship Flight 16",
-      "url": "https://x.com/SpaceX/status/2135109818964717922",
-      "postedAt": "2026-12-21T20:27:03Z",
       "milestoneIds": []
     }
   ],
@@ -156,6 +158,17 @@
         "text": "Super Heavy has been caught by Mechazilla! https://t.co/lqsrIwiS50",
         "url": "https://x.com/SpaceX/status/2135123539711697034",
         "postedAt": "2026-12-21T21:21:35Z"
+      }
+    },
+    "m20": {
+      "done": true,
+      "actualAt": "2026-12-21T21:24:26Z",
+      "source": "@SpaceX",
+      "post": {
+        "handle": "@SpaceX",
+        "text": "Starship’s ascent burn is complete. Starship is now on a planned suborbital trajectory as teams check systems to confirm we are good to proceed to orbit today https://t.co/L4HuWcjiNZ",
+        "url": "https://x.com/SpaceX/status/2135124257197773185",
+        "postedAt": "2026-12-21T21:24:26Z"
       }
     }
   }
