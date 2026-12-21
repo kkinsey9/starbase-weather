@@ -332,7 +332,7 @@ function bufferPoly(ring,rNm){ // union of vertex circles + edge offsets -> conv
 function bearing(A,B){const la1=A[0]*Math.PI/180,la2=B[0]*Math.PI/180,dlo=(B[1]-A[1])*Math.PI/180;const y=Math.sin(dlo)*Math.cos(la2);const x=Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dlo);return (Math.atan2(y,x)*180/Math.PI+360)%360;}
 const LL=ring=>ring.map(p=>[p[1],p[0]]);
 function fmtNM(x){return (x==null||!isFinite(x))?'—':x.toFixed(1);}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'"',"'":'&#39;'}[c]));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&'+'amp;','<':'&'+'lt;','>':'&'+'gt;','"':'&'+'quot;',"'":'&'+'#39;'}[c]));}
 
 /* ---------- zones ---------- */
 const TFR=[ZONES.tfr];
