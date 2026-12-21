@@ -1,16 +1,23 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T22:00:37Z",
+  "updatedAt": "2026-12-21T22:16:05Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
   "statusText": "PAYLOAD DEPLOYMENT UNDERWAY · 24 STARLINK V3 SATELLITES",
   "latestPost": {
-    "handle": "@elonmusk",
-    "text": "Each Starlink V3 satellite has >10X the bandwidth of V2 https://t.co/usIA08Dpil",
-    "url": "https://x.com/elonmusk/status/2135133225840472487",
-    "postedAt": "2026-12-21T22:00:04Z"
+    "handle": "@SpaceX",
+    "text": "Views from orbit powered by @Starlink https://t.co/DrjZgYouCY",
+    "url": "https://x.com/SpaceX/status/2135137118473035847",
+    "postedAt": "2026-12-21T22:15:32Z"
   },
   "recentPosts": [
+    {
+      "handle": "@SpaceX",
+      "text": "Views from orbit powered by @Starlink https://t.co/DrjZgYouCY",
+      "url": "https://x.com/SpaceX/status/2135137118473035847",
+      "postedAt": "2026-12-21T22:15:32Z",
+      "milestoneIds": []
+    },
     {
       "handle": "@elonmusk",
       "text": "Each Starlink V3 satellite has >10X the bandwidth of V2 https://t.co/usIA08Dpil",
@@ -81,15 +88,6 @@
       "text": "We caught the Booster!! 🚀🚀❤️❤️ https://t.co/NnEtPIrI2j",
       "url": "https://x.com/elonmusk/status/2135124215925707195",
       "postedAt": "2026-12-21T21:24:16Z",
-      "milestoneIds": [
-        "m19"
-      ]
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Super Heavy has been caught by Mechazilla! https://t.co/lqsrIwiS50",
-      "url": "https://x.com/SpaceX/status/2135123539711697034",
-      "postedAt": "2026-12-21T21:21:35Z",
       "milestoneIds": [
         "m19"
       ]
