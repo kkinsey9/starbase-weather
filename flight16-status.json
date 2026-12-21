@@ -1,12 +1,12 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T20:26:26Z",
+  "updatedAt": "2026-12-21T20:37:07Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "GO FOR PROPELLANT LOAD · TARGETING 3:10 PM CST",
+  "statusText": "PROPELLANT LOAD UNDERWAY · TARGETING 3:10 PM CST",
   "latestPost": {
-    "text": "Go for propellant load. Liftoff is targeted for 3:10 p.m. CT",
-    "url": "https://x.com/SpaceX/status/2135106194687570190",
-    "postedAt": "2026-12-21T20:12:39Z"
+    "text": "Propellant load is underway for today’s launch",
+    "url": "https://x.com/SpaceX/status/2135112233546108970",
+    "postedAt": "2026-12-21T20:36:39Z"
   },
   "milestones": {
     "m01": {
