@@ -1,16 +1,25 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-21T21:21:17Z",
+  "updatedAt": "2026-12-21T21:23:54Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "HOT-STAGING SEPARATION · BOOSTER BOOSTING BACK",
+  "statusText": "BOOSTER CAUGHT BY MECHAZILLA",
   "latestPost": {
     "handle": "@SpaceX",
-    "text": "Hot-staging separation! Starship’s Raptor engines have ignited, and the Super Heavy is boosting back toward Starbase for a catch https://t.co/YmFf7JxJdW",
-    "url": "https://x.com/SpaceX/status/2135122586644189635",
-    "postedAt": "2026-12-21T21:17:47Z"
+    "text": "Super Heavy has been caught by Mechazilla! https://t.co/lqsrIwiS50",
+    "url": "https://x.com/SpaceX/status/2135123539711697034",
+    "postedAt": "2026-12-21T21:21:35Z"
   },
   "recentPosts": [
+    {
+      "handle": "@SpaceX",
+      "text": "Super Heavy has been caught by Mechazilla! https://t.co/lqsrIwiS50",
+      "url": "https://x.com/SpaceX/status/2135123539711697034",
+      "postedAt": "2026-12-21T21:21:35Z",
+      "milestoneIds": [
+        "m19"
+      ]
+    },
     {
       "handle": "@SpaceX",
       "text": "Hot-staging separation! Starship’s Raptor engines have ignited, and the Super Heavy is boosting back toward Starbase for a catch https://t.co/YmFf7JxJdW",
@@ -80,13 +89,6 @@
       "url": "https://x.com/SpaceX/status/2135109818964717922",
       "postedAt": "2026-12-21T20:27:03Z",
       "milestoneIds": []
-    },
-    {
-      "handle": "@elonmusk",
-      "text": "Starship liftoff in 45 minutes!",
-      "url": "https://x.com/elonmusk/status/2135109466072957273",
-      "postedAt": "2026-12-21T20:25:39Z",
-      "milestoneIds": []
     }
   ],
   "milestones": {
@@ -143,6 +145,17 @@
         "text": "Hot-staging separation! Starship’s Raptor engines have ignited, and the Super Heavy is boosting back toward Starbase for a catch https://t.co/YmFf7JxJdW",
         "url": "https://x.com/SpaceX/status/2135122586644189635",
         "postedAt": "2026-12-21T21:17:47Z"
+      }
+    },
+    "m19": {
+      "done": true,
+      "actualAt": "2026-12-21T21:21:35Z",
+      "source": "@SpaceX",
+      "post": {
+        "handle": "@SpaceX",
+        "text": "Super Heavy has been caught by Mechazilla! https://t.co/lqsrIwiS50",
+        "url": "https://x.com/SpaceX/status/2135123539711697034",
+        "postedAt": "2026-12-21T21:21:35Z"
       }
     }
   }
