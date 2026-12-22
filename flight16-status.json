@@ -1,16 +1,25 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-22T11:32:14Z",
+  "updatedAt": "2026-12-22T17:49:25Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "MID-CHILE CHECKPOINT GO · STARSHIP HEALTHY ON ORBIT, RETURN TO STARBASE TOMORROW",
+  "statusText": "FINAL CHECKPOINT GO · STARSHIP GO FOR RETURN TO LAUNCH SITE, CATCH IN ~60 MINUTES",
   "latestPost": {
-    "handle": "@elonmusk",
-    "text": "Made on Earth by humans https://t.co/ZfeLuHfIg3",
-    "url": "https://x.com/elonmusk/status/2135252921277177887",
-    "postedAt": "2026-12-22T05:55:42Z"
+    "handle": "@SpaceX",
+    "text": "Starship is proceeding past the final checkpoint and is go for return to launch site. Tune in as coverage resumes for Starship’s catch in ~60 minutes → https://t.co/Hn6kdGP8w2 https://t.co/8ZxXYRgb9m",
+    "url": "https://x.com/SpaceX/status/2135431949602717767",
+    "postedAt": "2026-12-22T17:47:05Z"
   },
   "recentPosts": [
+    {
+      "handle": "@SpaceX",
+      "text": "Starship is proceeding past the final checkpoint and is go for return to launch site. Tune in as coverage resumes for Starship’s catch in ~60 minutes → https://t.co/Hn6kdGP8w2 https://t.co/8ZxXYRgb9m",
+      "url": "https://x.com/SpaceX/status/2135431949602717767",
+      "postedAt": "2026-12-22T17:47:05Z",
+      "milestoneIds": [
+        "m27"
+      ]
+    },
     {
       "handle": "@elonmusk",
       "text": "Made on Earth by humans https://t.co/ZfeLuHfIg3",
@@ -77,15 +86,6 @@
       "url": "https://x.com/elonmusk/status/2135133225840472487",
       "postedAt": "2026-12-21T22:00:04Z",
       "milestoneIds": []
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Deployment of 24 @Starlink V3 satellites underway https://t.co/aVXdExlCON",
-      "url": "https://x.com/SpaceX/status/2135132957543161906",
-      "postedAt": "2026-12-21T21:59:00Z",
-      "milestoneIds": [
-        "m23"
-      ]
     }
   ],
   "milestones": {
@@ -219,6 +219,17 @@
         "text": "Team has polled go to proceed past the mid-Chile checkpoint. Starship remains healthy on orbit and on track for a return to Starbase tomorrow https://t.co/QmJG7qLSCr",
         "url": "https://x.com/SpaceX/status/2135227328619819122",
         "postedAt": "2026-12-22T04:14:00Z"
+      }
+    },
+    "m27": {
+      "done": true,
+      "actualAt": "2026-12-22T17:47:05Z",
+      "source": "@SpaceX",
+      "post": {
+        "handle": "@SpaceX",
+        "text": "Starship is proceeding past the final checkpoint and is go for return to launch site. Tune in as coverage resumes for Starship’s catch in ~60 minutes → https://t.co/Hn6kdGP8w2 https://t.co/8ZxXYRgb9m",
+        "url": "https://x.com/SpaceX/status/2135431949602717767",
+        "postedAt": "2026-12-22T17:47:05Z"
       }
     }
   }
