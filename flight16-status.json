@@ -1,16 +1,23 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-22T19:35:56Z",
+  "updatedAt": "2026-12-22T19:45:28Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "STARSHIP ENTERING THE ATMOSPHERE · CATCH AT STARBASE UPCOMING",
+  "statusText": "STARSHIP EXECUTING BANKING MANEUVER AND FINAL APPROACH · RETURNING TO STARBASE FOR CATCH",
   "latestPost": {
-    "handle": "@elonmusk",
-    "text": "Starship entering the atmosphere  https://t.co/XEhvIlaet7",
-    "url": "https://x.com/elonmusk/status/2135458009702666748",
-    "postedAt": "2026-12-22T19:30:39Z"
+    "handle": "@SpaceX",
+    "text": "Starship is executing a banking maneuver and final approach as it returns to Starbase for a catch https://t.co/mFplzYBnoM",
+    "url": "https://x.com/SpaceX/status/2135461413741011085",
+    "postedAt": "2026-12-22T19:44:10Z"
   },
   "recentPosts": [
+    {
+      "handle": "@SpaceX",
+      "text": "Starship is executing a banking maneuver and final approach as it returns to Starbase for a catch https://t.co/mFplzYBnoM",
+      "url": "https://x.com/SpaceX/status/2135461413741011085",
+      "postedAt": "2026-12-22T19:44:10Z",
+      "milestoneIds": []
+    },
     {
       "handle": "@elonmusk",
       "text": "Starship entering the atmosphere  https://t.co/XEhvIlaet7",
@@ -81,13 +88,6 @@
       "text": "Made on Earth by humans https://t.co/ZfeLuHfIg3",
       "url": "https://x.com/elonmusk/status/2135252921277177887",
       "postedAt": "2026-12-22T05:55:42Z",
-      "milestoneIds": []
-    },
-    {
-      "handle": "@elonmusk",
-      "text": "Yeah https://t.co/rdVtX2stFr",
-      "url": "https://x.com/elonmusk/status/2135251831257223350",
-      "postedAt": "2026-12-22T05:51:22Z",
       "milestoneIds": []
     }
   ],
