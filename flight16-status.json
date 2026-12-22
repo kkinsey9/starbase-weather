@@ -1,16 +1,23 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-22T00:35:15Z",
+  "updatedAt": "2026-12-22T03:13:45Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
   "statusText": "PAYLOAD DEPLOY COMPLETE · STARSHIP IN LONG COAST PHASE (~21 HRS)",
   "latestPost": {
-    "handle": "@SpaceX",
-    "text": "Liftoff and return of Super Heavy Booster 23, the first V3 booster to launch and return for catch https://t.co/A0xVIIPper",
-    "url": "https://x.com/SpaceX/status/2135169835537469642",
-    "postedAt": "2026-12-22T00:25:32Z"
+    "handle": "@elonmusk",
+    "text": "Increases in both Starship payload capacity and Starlink satellite bandwidth will take this to ~100Tb/flight in 2028 https://t.co/eEXWVmUbiL",
+    "url": "https://x.com/elonmusk/status/2135210947665125883",
+    "postedAt": "2026-12-22T03:08:54Z"
   },
   "recentPosts": [
+    {
+      "handle": "@elonmusk",
+      "text": "Increases in both Starship payload capacity and Starlink satellite bandwidth will take this to ~100Tb/flight in 2028 https://t.co/eEXWVmUbiL",
+      "url": "https://x.com/elonmusk/status/2135210947665125883",
+      "postedAt": "2026-12-22T03:08:54Z",
+      "milestoneIds": []
+    },
     {
       "handle": "@SpaceX",
       "text": "Liftoff and return of Super Heavy Booster 23, the first V3 booster to launch and return for catch https://t.co/A0xVIIPper",
@@ -81,13 +88,6 @@
       "text": "Fourth catch today https://t.co/PmgtlqIhGy",
       "url": "https://x.com/elonmusk/status/2135127761740050755",
       "postedAt": "2026-12-21T21:38:21Z",
-      "milestoneIds": []
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Go for orbit! Starship will soon perform a short burn with a single Raptor engine to enter an ~275 km orbit of Earth https://t.co/tL2WAJfGHa",
-      "url": "https://x.com/SpaceX/status/2135127636913377552",
-      "postedAt": "2026-12-21T21:37:52Z",
       "milestoneIds": []
     }
   ],
