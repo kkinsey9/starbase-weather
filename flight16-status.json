@@ -1,16 +1,25 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-22T03:13:45Z",
+  "updatedAt": "2026-12-22T04:18:09Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "PAYLOAD DEPLOY COMPLETE · STARSHIP IN LONG COAST PHASE (~21 HRS)",
+  "statusText": "MID-CHILE CHECKPOINT GO · STARSHIP HEALTHY ON ORBIT, RETURN TO STARBASE TOMORROW",
   "latestPost": {
-    "handle": "@elonmusk",
-    "text": "Increases in both Starship payload capacity and Starlink satellite bandwidth will take this to ~100Tb/flight in 2028 https://t.co/eEXWVmUbiL",
-    "url": "https://x.com/elonmusk/status/2135210947665125883",
-    "postedAt": "2026-12-22T03:08:54Z"
+    "handle": "@SpaceX",
+    "text": "Team has polled go to proceed past the mid-Chile checkpoint. Starship remains healthy on orbit and on track for a return to Starbase tomorrow https://t.co/QmJG7qLSCr",
+    "url": "https://x.com/SpaceX/status/2135227328619819122",
+    "postedAt": "2026-12-22T04:14:00Z"
   },
   "recentPosts": [
+    {
+      "handle": "@SpaceX",
+      "text": "Team has polled go to proceed past the mid-Chile checkpoint. Starship remains healthy on orbit and on track for a return to Starbase tomorrow https://t.co/QmJG7qLSCr",
+      "url": "https://x.com/SpaceX/status/2135227328619819122",
+      "postedAt": "2026-12-22T04:14:00Z",
+      "milestoneIds": [
+        "m26"
+      ]
+    },
     {
       "handle": "@elonmusk",
       "text": "Increases in both Starship payload capacity and Starlink satellite bandwidth will take this to ~100Tb/flight in 2028 https://t.co/eEXWVmUbiL",
@@ -82,13 +91,6 @@
         "m21",
         "m22"
       ]
-    },
-    {
-      "handle": "@elonmusk",
-      "text": "Fourth catch today https://t.co/PmgtlqIhGy",
-      "url": "https://x.com/elonmusk/status/2135127761740050755",
-      "postedAt": "2026-12-21T21:38:21Z",
-      "milestoneIds": []
     }
   ],
   "milestones": {
@@ -211,6 +213,17 @@
         "text": "Payload deploy complete. All 24 @Starlink V3 satellites are in orbit https://t.co/sUH9bq9PJj",
         "url": "https://x.com/SpaceX/status/2135140756843069584",
         "postedAt": "2026-12-21T22:30:00Z"
+      }
+    },
+    "m26": {
+      "done": true,
+      "actualAt": "2026-12-22T04:14:00Z",
+      "source": "@SpaceX",
+      "post": {
+        "handle": "@SpaceX",
+        "text": "Team has polled go to proceed past the mid-Chile checkpoint. Starship remains healthy on orbit and on track for a return to Starbase tomorrow https://t.co/QmJG7qLSCr",
+        "url": "https://x.com/SpaceX/status/2135227328619819122",
+        "postedAt": "2026-12-22T04:14:00Z"
       }
     }
   }
