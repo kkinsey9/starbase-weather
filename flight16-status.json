@@ -1,16 +1,23 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-22T17:49:25Z",
+  "updatedAt": "2026-12-22T18:04:40Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "FINAL CHECKPOINT GO · STARSHIP GO FOR RETURN TO LAUNCH SITE, CATCH IN ~60 MINUTES",
+  "statusText": "STARSHIP ABOUT TO REENTER ATMOSPHERE AND ATTEMPT TOWER CATCH",
   "latestPost": {
-    "handle": "@SpaceX",
-    "text": "Starship is proceeding past the final checkpoint and is go for return to launch site. Tune in as coverage resumes for Starship’s catch in ~60 minutes → https://t.co/Hn6kdGP8w2 https://t.co/8ZxXYRgb9m",
-    "url": "https://x.com/SpaceX/status/2135431949602717767",
-    "postedAt": "2026-12-22T17:47:05Z"
+    "handle": "@elonmusk",
+    "text": "Starship is about to reentry the atmosphere and attempt to be caught by the tower! https://t.co/TO1mtzTDnU",
+    "url": "https://x.com/elonmusk/status/2135436168946676112",
+    "postedAt": "2026-12-22T18:03:51Z"
   },
   "recentPosts": [
+    {
+      "handle": "@elonmusk",
+      "text": "Starship is about to reentry the atmosphere and attempt to be caught by the tower! https://t.co/TO1mtzTDnU",
+      "url": "https://x.com/elonmusk/status/2135436168946676112",
+      "postedAt": "2026-12-22T18:03:51Z",
+      "milestoneIds": []
+    },
     {
       "handle": "@SpaceX",
       "text": "Starship is proceeding past the final checkpoint and is go for return to launch site. Tune in as coverage resumes for Starship’s catch in ~60 minutes → https://t.co/Hn6kdGP8w2 https://t.co/8ZxXYRgb9m",
@@ -78,13 +85,6 @@
       "text": "Views from orbit powered by @Starlink https://t.co/DrjZgYouCY",
       "url": "https://x.com/SpaceX/status/2135137118473035847",
       "postedAt": "2026-12-21T22:15:32Z",
-      "milestoneIds": []
-    },
-    {
-      "handle": "@elonmusk",
-      "text": "Each Starlink V3 satellite has >10X the bandwidth of V2 https://t.co/usIA08Dpil",
-      "url": "https://x.com/elonmusk/status/2135133225840472487",
-      "postedAt": "2026-12-21T22:00:04Z",
       "milestoneIds": []
     }
   ],
