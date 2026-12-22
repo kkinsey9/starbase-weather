@@ -1,16 +1,25 @@
 {
   "mission": "Starship Flight 16",
-  "updatedAt": "2026-12-22T19:27:04Z",
+  "updatedAt": "2026-12-22T19:35:56Z",
   "goForPropLoadAt": "2026-12-21T20:12:39Z",
   "t0": "2026-12-21T15:10:00-06:00",
-  "statusText": "STARSHIP IS REENTERING EARTH’S ATMOSPHERE · CATCH AT STARBASE UPCOMING",
+  "statusText": "STARSHIP ENTERING THE ATMOSPHERE · CATCH AT STARBASE UPCOMING",
   "latestPost": {
-    "handle": "@SpaceX",
-    "text": "Starship is reentering Earth’s atmosphere https://t.co/jqgkNmItvK",
-    "url": "https://x.com/SpaceX/status/2135456917824696570",
-    "postedAt": "2026-12-22T19:26:18Z"
+    "handle": "@elonmusk",
+    "text": "Starship entering the atmosphere  https://t.co/XEhvIlaet7",
+    "url": "https://x.com/elonmusk/status/2135458009702666748",
+    "postedAt": "2026-12-22T19:30:39Z"
   },
   "recentPosts": [
+    {
+      "handle": "@elonmusk",
+      "text": "Starship entering the atmosphere  https://t.co/XEhvIlaet7",
+      "url": "https://x.com/elonmusk/status/2135458009702666748",
+      "postedAt": "2026-12-22T19:30:39Z",
+      "milestoneIds": [
+        "m30"
+      ]
+    },
     {
       "handle": "@SpaceX",
       "text": "Starship is reentering Earth’s atmosphere https://t.co/jqgkNmItvK",
@@ -80,15 +89,6 @@
       "url": "https://x.com/elonmusk/status/2135251831257223350",
       "postedAt": "2026-12-22T05:51:22Z",
       "milestoneIds": []
-    },
-    {
-      "handle": "@SpaceX",
-      "text": "Team has polled go to proceed past the mid-Chile checkpoint. Starship remains healthy on orbit and on track for a return to Starbase tomorrow https://t.co/QmJG7qLSCr",
-      "url": "https://x.com/SpaceX/status/2135227328619819122",
-      "postedAt": "2026-12-22T04:14:00Z",
-      "milestoneIds": [
-        "m26"
-      ]
     }
   ],
   "milestones": {
